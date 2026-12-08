@@ -253,6 +253,8 @@ def run_checks(crash):
         command(['exec','-T','worker','python','scripts/check_worker_crash.py'])
         proof['kill_after_effect_recovery']='PASS'
     else: proof['kill_after_effect_recovery']='INCOMPLETE'
+    command(['exec','-T','worker','python','scripts/check_duplicate_delivery.py'])
+    proof['duplicate_delivery_single_effect']='PASS'
     (EVIDENCE/f'{GATE_PREFIX}-service-summary.json').write_text(json.dumps(proof,indent=2)+'\n')
     print(json.dumps(proof,indent=2),flush=True)
     return 0 if crash else 2

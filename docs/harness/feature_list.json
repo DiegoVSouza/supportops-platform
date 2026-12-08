@@ -58,7 +58,7 @@
       "id": "real-model-evaluation",
       "description": "Replay/live model quality evaluation",
       "status": "HOLDOUT_INCOMPLETE; MODEL_QUALITY_PENDING",
-      "evidence": "artifacts/evals/live/p05-holdout-v1/report.json and stop.json: 20 of 35 completed model trials passed out of 39 planned; 140 completed provider calls. The next case stopped on invalid_accounted_receipt with provider json_validate_failed; replay is prohibited and the campaign is INCOMPLETE. Offline controls passed 16/16 separately; duplicate_delivery is NOT_EVALUATED. Corpus and grader are assistant-authored; the campaign report records human review PENDING and independent review WAIVED_BY_OWNER."
+      "evidence": "artifacts/evals/live/p05-holdout-v1/report.json and stop.json: 20 of 35 completed model trials passed out of 39 planned; 140 completed provider calls. The next case stopped on invalid_accounted_receipt with provider json_validate_failed; replay is prohibited and the campaign is INCOMPLETE. Offline controls passed 16/16 separately; the model-graded duplicate_delivery family is NOT_EVALUATED (queue behavior: durable-duplicate-delivery). Corpus and grader are assistant-authored; the campaign report records human review PENDING and independent review WAIVED_BY_OWNER."
     },
     {
       "id": "product-end-to-end-orchestration",
@@ -125,6 +125,13 @@
       "description": "The full local gate with Docker services (integration, E2E, crash recovery, privacy, authorization expiry) on the current version",
       "status": "PASS_LOCAL_SERVICE_GATE",
       "evidence": "artifacts/evidence/status-reconcile/check-full-with-services-0.4.5.txt (P05 0.4.5, 214 passed 2 skipped, every service layer PASS, exit 0 on 2026-11-02)"
+    },
+    {
+      "id": "durable-duplicate-delivery",
+      "description": "A durable refund message delivered twice before any worker runs, and again after success, commits one effect and keeps the job result",
+      "status": "PASS_LOCAL_SERVICE_GATE",
+      "evidence": "artifacts/evidence/duplicate-delivery-038/check-services.txt (product-duplicate-delivery: PASS deliveries=3 status=succeeded effect_rows=1 backend_attempts=1; services gate exit 0 on 2026-12-08, LLM_MODE=fake); artifacts/evidence/duplicate-delivery-038/service-summary.json",
+      "detail": "PostgreSQL, Redis streams and the installed P04 worker in Docker. Production queues on Fly were not exercised. The model-graded duplicate_delivery eval family is separate and remains NOT_EVALUATED."
     }
   ]
 }

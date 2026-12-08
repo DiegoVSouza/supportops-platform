@@ -1,0 +1,303 @@
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml config --quiet
+Exit code: 0
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml build api
+Exit code: 0
+#1 [internal] load local bake definitions
+#1 reading from stdin 547B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 893B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.13.12-slim
+#3 DONE 0.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 129B done
+#4 DONE 0.0s
+
+#5 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#5 resolve docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8 0.0s done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 10.70kB 0.0s done
+#6 DONE 0.0s
+
+#7 [build  7/11] COPY scripts ./scripts
+#7 CACHED
+
+#8 [build  6/11] COPY migrations ./migrations
+#8 CACHED
+
+#9 [build 10/11] COPY infra/logging ./logcfg
+#9 CACHED
+
+#10 [build  2/11] WORKDIR /app
+#10 CACHED
+
+#11 [build  4/11] COPY pyproject.toml uv.lock ./
+#11 CACHED
+
+#12 [stage-1 4/5] COPY --from=build --chown=app:app /app /app
+#12 CACHED
+
+#13 [build  5/11] COPY artifacts/packages ./artifacts/packages
+#13 CACHED
+
+#14 [build  8/11] COPY supportops_platform ./supportops_platform
+#14 CACHED
+
+#15 [build  9/11] COPY agent/prompts ./agent/prompts
+#15 CACHED
+
+#16 [build 11/11] RUN if [ "false" = "true" ]; then uv sync --locked --no-dev --extra live; else uv sync --locked --no-dev; fi
+#16 CACHED
+
+#17 [stage-1 3/5] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --home /app app
+#17 CACHED
+
+#18 [build  3/11] RUN pip install --no-cache-dir uv==0.12.7
+#18 CACHED
+
+#19 [stage-1 5/5] RUN mkdir -p /app/artifacts && chown app:app /app/artifacts
+#19 CACHED
+
+#20 exporting to image
+#20 exporting layers done
+#20 exporting manifest sha256:6ea27eadf6ce711beeab43906ef6d99760d062821e1ef26d27ea2b9e0e6ba5de done
+#20 exporting config sha256:828443e8fdfdad2c26d0720df9eeaebf568f3f26cc23f69eea0ac43537ce6ba4 done
+#20 exporting attestation manifest sha256:d08996f7be40a76ccd7e455fba05aceb83c0ea5fff56ccb6a1996543059ece93 0.0s done
+#20 exporting manifest list sha256:3d9766f819dc146b521c9003a782ec5269d1f5e9ca731204a3c2b75d71fad620 0.0s done
+#20 naming to docker.io/library/supportops-platform:0.4.5-local
+#20 naming to docker.io/library/supportops-platform:0.4.5-local done
+#20 unpacking to docker.io/library/supportops-platform:0.4.5-local 0.0s done
+#20 DONE 0.2s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image supportops-platform:0.4.5-local Building
+ Image supportops-platform:0.4.5-local Built
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml up --no-build -d --wait
+Exit code: 0
+ Network p05-remediation-009_default Creating
+ Volume p05-remediation-009_postgres-data Creating
+ Volume p05-remediation-009_graph-data Creating
+ Volume p05-remediation-009_redis-data Creating
+ Volume p05-remediation-009_redis-data Creating
+ Network p05-remediation-009_default Creating
+ Volume p05-remediation-009_postgres-data Creating
+ Volume p05-remediation-009_graph-data Creating
+ Volume p05-remediation-009_redis-data Created
+ Volume p05-remediation-009_redis-data Created
+ Volume p05-remediation-009_postgres-data Created
+ Volume p05-remediation-009_postgres-data Created
+ Volume p05-remediation-009_graph-data Created
+ Volume p05-remediation-009_graph-data Created
+ Network p05-remediation-009_default Created
+ Network p05-remediation-009_default Created
+ Container p05-remediation-009-grafana-1 Creating
+ Container p05-remediation-009-prometheus-1 Creating
+ Container p05-remediation-009-redis-1 Creating
+ Container p05-remediation-009-otel-1 Creating
+ Container p05-remediation-009-mcp-1 Creating
+ Container p05-remediation-009-jaeger-1 Creating
+ Container p05-remediation-009-postgres-1 Creating
+ Container p05-remediation-009-mcp-1 Created
+ Container p05-remediation-009-prometheus-1 Created
+ Container p05-remediation-009-jaeger-1 Created
+ Container p05-remediation-009-redis-1 Created
+ Container p05-remediation-009-postgres-1 Created
+ Container p05-remediation-009-api-1 Creating
+ Container p05-remediation-009-otel-1 Created
+ Container p05-remediation-009-grafana-1 Created
+ Container p05-remediation-009-api-1 Created
+ Container p05-remediation-009-worker-1 Creating
+ Container p05-remediation-009-worker-1 Created
+ Container p05-remediation-009-redis-1 Starting
+ Container p05-remediation-009-postgres-1 Starting
+ Container p05-remediation-009-otel-1 Starting
+ Container p05-remediation-009-mcp-1 Starting
+ Container p05-remediation-009-prometheus-1 Starting
+ Container p05-remediation-009-grafana-1 Starting
+ Container p05-remediation-009-jaeger-1 Starting
+ Container p05-remediation-009-redis-1 Started
+ Container p05-remediation-009-postgres-1 Started
+ Container p05-remediation-009-redis-1 Waiting
+ Container p05-remediation-009-postgres-1 Waiting
+ Container p05-remediation-009-otel-1 Started
+ Container p05-remediation-009-mcp-1 Started
+ Container p05-remediation-009-prometheus-1 Started
+ Container p05-remediation-009-grafana-1 Started
+ Container p05-remediation-009-redis-1 Healthy
+ Container p05-remediation-009-jaeger-1 Started
+ Container p05-remediation-009-postgres-1 Healthy
+ Container p05-remediation-009-api-1 Starting
+ Container p05-remediation-009-api-1 Started
+ Container p05-remediation-009-api-1 Waiting
+ Container p05-remediation-009-api-1 Healthy
+ Container p05-remediation-009-worker-1 Starting
+ Container p05-remediation-009-worker-1 Started
+ Container p05-remediation-009-jaeger-1 Waiting
+ Container p05-remediation-009-mcp-1 Waiting
+ Container p05-remediation-009-otel-1 Waiting
+ Container p05-remediation-009-prometheus-1 Waiting
+ Container p05-remediation-009-redis-1 Waiting
+ Container p05-remediation-009-grafana-1 Waiting
+ Container p05-remediation-009-worker-1 Waiting
+ Container p05-remediation-009-postgres-1 Waiting
+ Container p05-remediation-009-api-1 Waiting
+ Container p05-remediation-009-prometheus-1 Healthy
+ Container p05-remediation-009-redis-1 Healthy
+ Container p05-remediation-009-mcp-1 Healthy
+ Container p05-remediation-009-api-1 Healthy
+ Container p05-remediation-009-worker-1 Healthy
+ Container p05-remediation-009-postgres-1 Healthy
+ Container p05-remediation-009-otel-1 Healthy
+ Container p05-remediation-009-jaeger-1 Healthy
+ Container p05-remediation-009-grafana-1 Healthy
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml exec -T api python scripts/check_failure_privacy.py
+Exit code: 0
+failure-privacy-service: PASS persisted_code=invalid_input legacy_api_code=worker_failure trace_spans=7 trace_export_observed=true exporter_flush=true sentinel_absent=true
+
+Command: docker run --rm --entrypoint promtool -v C:\estudo\Golpe\lab\projects\p05\infra:/rules:ro prom/prometheus:v3.14.0 check rules /rules/alerts.yml
+Exit code: 0
+Checking /rules/alerts.yml
+  SUCCESS: 2 rules found
+
+
+Command: docker run --rm --entrypoint promtool -v C:\estudo\Golpe\lab\projects\p05\infra:/rules:ro prom/prometheus:v3.14.0 test rules /rules/alert-tests.yml
+Exit code: 0
+  SUCCESS
+
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml exec -T api python scripts/check_network_mcp.py
+Exit code: 0
+network_mcp_auth=PASS; unauthenticated and cross-tenant access denied
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml stop worker
+Exit code: 0
+ Container p05-remediation-009-worker-1 Stopping
+ Container p05-remediation-009-worker-1 Stopped
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml restart api
+Exit code: 0
+ Container p05-remediation-009-api-1 Restarting
+ Container p05-remediation-009-api-1 Started
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml start worker
+Exit code: 0
+ Container p05-remediation-009-postgres-1 Waiting
+ Container p05-remediation-009-redis-1 Waiting
+ Container p05-remediation-009-redis-1 Healthy
+ Container p05-remediation-009-postgres-1 Healthy
+ Container p05-remediation-009-api-1 Waiting
+ Container p05-remediation-009-api-1 Healthy
+ Container p05-remediation-009-worker-1 Starting
+ Container p05-remediation-009-worker-1 Started
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml stop worker
+Exit code: 0
+ Container p05-remediation-009-worker-1 Stopping
+ Container p05-remediation-009-worker-1 Stopped
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml start worker
+Exit code: 0
+ Container p05-remediation-009-redis-1 Waiting
+ Container p05-remediation-009-postgres-1 Waiting
+ Container p05-remediation-009-redis-1 Healthy
+ Container p05-remediation-009-postgres-1 Healthy
+ Container p05-remediation-009-api-1 Waiting
+ Container p05-remediation-009-api-1 Healthy
+ Container p05-remediation-009-worker-1 Starting
+ Container p05-remediation-009-worker-1 Started
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml exec -T api id -u
+Exit code: 0
+10001
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml exec -T worker id -u
+Exit code: 0
+10001
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml exec -T worker python scripts/check_worker_crash.py
+Exit code: 0
+product-worker-crash: PASS killed_after_refund_commit=true job_recovered=true effect_rows=1 backend_attempts=1
+
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml exec -T worker python scripts/check_duplicate_delivery.py
+Exit code: 0
+product-duplicate-delivery: PASS deliveries=3 status=succeeded effect_rows=1 backend_attempts=1
+
+{
+  "native_asyncpg": "PASS",
+  "redis_atomic_multi_client": "PASS",
+  "mode": "fake",
+  "semantic_quality": "PENDING",
+  "signed_tcp_mcp_negative_authorization": "PASS",
+  "durable_outbox_and_api_restart": "PASS",
+  "agent_rag_mcp": "PASS",
+  "tenant_isolation": "PASS",
+  "indirect_injection": "PASS",
+  "trace_id": "c1d15472ddc3ec7ac5607432569545d2",
+  "hitl_pause_distinct_approval_resume": "PASS",
+  "durable_authorization_snapshot": "PASS",
+  "idempotency": "PASS",
+  "expired_hitl_resume_denied_without_effect": "PASS",
+  "expired_job_rejected_before_dispatch": "PASS",
+  "direct_api_adversarial_30": "PASS",
+  "correlated_service_trace": "PASS",
+  "dashboard_and_live_alert": "PASS",
+  "non_root": "PASS",
+  "kill_after_effect_recovery": "PASS",
+  "duplicate_delivery_single_effect": "PASS"
+}
+Command: docker compose -p p05-remediation-009 -f docker-compose.services.yml down --volumes --remove-orphans
+Exit code: 0
+ Container p05-remediation-009-jaeger-1 Stopping
+ Container p05-remediation-009-prometheus-1 Stopping
+ Container p05-remediation-009-mcp-1 Stopping
+ Container p05-remediation-009-grafana-1 Stopping
+ Container p05-remediation-009-otel-1 Stopping
+ Container p05-remediation-009-worker-1 Stopping
+ Container p05-remediation-009-prometheus-1 Stopped
+ Container p05-remediation-009-prometheus-1 Removing
+ Container p05-remediation-009-prometheus-1 Removed
+ Container p05-remediation-009-jaeger-1 Stopped
+ Container p05-remediation-009-jaeger-1 Removing
+ Container p05-remediation-009-jaeger-1 Removed
+ Container p05-remediation-009-otel-1 Stopped
+ Container p05-remediation-009-otel-1 Removing
+ Container p05-remediation-009-otel-1 Removed
+ Container p05-remediation-009-grafana-1 Stopped
+ Container p05-remediation-009-grafana-1 Removing
+ Container p05-remediation-009-grafana-1 Removed
+ Container p05-remediation-009-mcp-1 Stopped
+ Container p05-remediation-009-mcp-1 Removing
+ Container p05-remediation-009-mcp-1 Removed
+ Container p05-remediation-009-worker-1 Stopped
+ Container p05-remediation-009-worker-1 Removing
+ Container p05-remediation-009-worker-1 Removed
+ Container p05-remediation-009-api-1 Stopping
+ Container p05-remediation-009-api-1 Stopped
+ Container p05-remediation-009-api-1 Removing
+ Container p05-remediation-009-api-1 Removed
+ Container p05-remediation-009-postgres-1 Stopping
+ Container p05-remediation-009-redis-1 Stopping
+ Container p05-remediation-009-redis-1 Stopped
+ Container p05-remediation-009-redis-1 Removing
+ Container p05-remediation-009-redis-1 Removed
+ Container p05-remediation-009-postgres-1 Stopped
+ Container p05-remediation-009-postgres-1 Removing
+ Container p05-remediation-009-postgres-1 Removed
+ Volume p05-remediation-009_graph-data Removing
+ Volume p05-remediation-009_postgres-data Removing
+ Network p05-remediation-009_default Removing
+ Volume p05-remediation-009_redis-data Removing
+ Volume p05-remediation-009_postgres-data Removed
+ Volume p05-remediation-009_graph-data Removed
+ Volume p05-remediation-009_redis-data Removed
+ Network p05-remediation-009_default Removed
