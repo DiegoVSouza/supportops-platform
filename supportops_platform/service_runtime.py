@@ -25,6 +25,7 @@ from .agents.triage import (
     run_configured_triage,
 )
 from .async_tasks.durable import MANUAL_REFUND_PREFIX, DurableQueue
+from .agents.accounted import AccountedDenied, NoEvidence, denial_code
 from .async_tasks.failures import failure_code
 from .auth.rate_limit import RedisRateLimiter
 from .contracts import AuthorizationLeaseExpired
@@ -109,6 +110,8 @@ class ServiceWorker:
         except Exception as exc:
             if _is_transient_transport_error(exc):
                 raise TransientFailure("transient_failure") from exc
+            if isinstance(exc, AccountedDenied):
+                raise PermanentFailure(denial_code(exc)) from exc
             raise PermanentFailure(failure_code(exc) or "worker_failure") from exc
 
     @staticmethod
@@ -191,17 +194,29 @@ class ServiceWorker:
                 set_status_on_exception=False,
             ):
                 handler=getattr(self,"triage_handler",None)
-                if handler is not None:
-                    execution=handler(ticket,self.retriever,actor=actor,job_id=job["id"],
-                                      authorize=lambda checked: checked==actor and self.queue.authorization_active(job["id"],job["generation"]))
-                else:
-                    execution = run_configured_triage(
-                        ticket,
-                        self.retriever,
-                        runner_name="langgraph",
-                        resume_key=job["id"],
-                        approved=approved,
-                    )
+                try:
+                    if handler is not None:
+                        execution=handler(ticket,self.retriever,actor=actor,job_id=job["id"],
+                                          authorize=lambda checked: checked==actor and self.queue.authorization_active(job["id"],job["generation"]))
+                    else:
+                        execution = run_configured_triage(
+                            ticket,
+                            self.retriever,
+                            runner_name="langgraph",
+                            resume_key=job["id"],
+                            approved=approved,
+                        )
+                except NoEvidence:
+                    # The sources do not answer this ticket. That is an outcome, not a failure: hand it to a person.
+                    result = {
+                        "response": "No knowledge-base article answers this ticket, so it was handed to a support agent.",
+                        "citations": [],
+                        "escalated": True,
+                        "stop_reason": "no_evidence",
+                        "llm_mode": configured_llm_mode(),
+                    }
+                    self.queue.finish(job["id"], "succeeded", result, generation=job["generation"])
+                    return result
                 record_agent_execution(
                     steps=len(execution.result.trace), success=True, task_type="triage"
                 )

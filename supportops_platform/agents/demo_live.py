@@ -32,7 +32,7 @@ from supportops_agents.contracts import Ticket as AgentTicket
 from supportops_obs import LLMResponse, record_llm_call
 from supportops_toolkit.guardrails import ExecutionLimits, LimitExceeded, guard
 
-from supportops_platform.agents.accounted import FIELDS, MODEL, AccountedDenied
+from supportops_platform.agents.accounted import FIELDS, MODEL, AccountedDenied, NoEvidence
 from supportops_platform.agents.triage import AgentTriageRun
 
 CAMPAIGN = "demo-live-v1"
@@ -439,6 +439,11 @@ class DemoClient:
 
     def _validated(self, agent: str, content: str) -> dict[str, Any]:
         output = json.loads(content)
+        # The prompt tells the model to refuse unsupported claims. A researcher that returns empty context is that refusal:
+        # the sources do not answer the ticket. It goes to a person instead of failing the task.
+        if agent == "kb_researcher" and isinstance(output, dict) and set(output) == FIELDS[agent] \
+                and isinstance(output["context"], str) and not output["context"].strip():
+            raise NoEvidence("no_evidence")
         if not isinstance(output, dict) or set(output) != FIELDS[agent]:
             raise AccountedDenied("worker_contract")
         for key, value in output.items():

@@ -318,3 +318,23 @@ def test_an_expired_run_never_contacts_the_provider():
     with pytest.raises(AccountedDenied, match="execution_limit"):
         client.complete("classifier", {"ticket": "x"})
     assert post.calls == []
+
+
+def test_empty_research_context_is_no_evidence_and_stops_before_billing():
+    from supportops_platform.agents.accounted import NoEvidence
+
+    class NothingFound(FakePost):
+        def __call__(self, key, payload):
+            worker = json.loads(payload["messages"][1]["content"])["worker"]
+            if worker == "kb_researcher":
+                self.calls.append((key, worker))
+                return ProviderReply(json.dumps({"context": "  "}), MODEL, 500, 40, {})
+            return super().__call__(key, payload)
+
+    post = NothingFound()
+    ledger = MemoryLedger(10_000_000)
+    with pytest.raises(NoEvidence, match="no_evidence"):
+        run_demo_triage(ticket(), Retriever(), ledger=ledger, ring=ring(post))
+    assert [worker for _, worker in post.calls] == ["classifier", "kb_researcher"]
+    # Both calls happened and are paid; nothing is left reserved.
+    assert ledger.spent_micro() == micro_usd(900, 60) + micro_usd(500, 40)

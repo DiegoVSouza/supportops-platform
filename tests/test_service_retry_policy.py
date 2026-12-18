@@ -300,3 +300,52 @@ def test_failure_trace_probe_rejects_unbounded_or_untrusted_identifiers():
                 attempts=attempts,
             )
     assert requests == []
+
+
+def _triage_runtime(monkeypatch, raised, finished):
+    import supportops_platform.service_runtime as service_runtime
+    from types import SimpleNamespace
+
+    ticket=SimpleNamespace(subject='Goodwill',body='Customer asked for a goodwill credit.',customer_id='customer-a',id='ticket-1')
+    runtime=ServiceWorker.__new__(ServiceWorker)
+    runtime.queue=SimpleNamespace(
+        job=lambda _: {'id':'job-3','generation':0,'status':'queued','trace_context':{},'ticket_id':'ticket-1','approval_id':None,'idempotency_key':'triage-3'},
+        authorization_active=lambda *_: True,
+        effect_exists=lambda *_: False,
+        actor=lambda _: object(),
+        finish=lambda job_id,status,result,generation: finished.append((job_id,status,result)),
+    )
+    runtime.store=SimpleNamespace(get_ticket=lambda *_: ticket)
+    runtime.retriever=object()
+    monkeypatch.setattr(service_runtime,'guard',lambda *_args,**_kwargs: SimpleNamespace(action='allow'))
+    monkeypatch.setattr(service_runtime,'run_configured_triage',lambda *_args,**_kwargs: (_ for _ in ()).throw(raised))
+    return runtime
+
+
+def test_a_ticket_the_sources_do_not_answer_is_handed_to_a_person_not_failed(monkeypatch):
+    from supportops_platform.agents.accounted import NoEvidence
+
+    finished=[]
+    runtime=_triage_runtime(monkeypatch, NoEvidence('no_evidence'), finished)
+    result=runtime.run_job({'job_id':'job-3','generation':0},'triage')
+    assert result['escalated'] is True and result['stop_reason']=='no_evidence' and result['citations']==[]
+    assert finished==[('job-3','succeeded',result)]
+    assert 'goodwill' not in repr(result).lower()
+
+
+@pytest.mark.parametrize('reason,code',[
+    ('worker_contract','model_contract'),('citation_contract','model_contract'),('budget_exhausted','budget_unavailable'),
+    ('all_keys_rate_limited','provider_unavailable'),('provider_status_401','provider_unavailable'),
+    ('retrieval_refused','retrieval_refused'),('execution_limit','execution_limit'),('something_new','invalid_input'),
+])
+def test_a_model_denial_reports_its_fixed_code_not_a_generic_input_error(monkeypatch, reason, code):
+    from supportops_async.worker.runner import PermanentFailure
+    from supportops_platform.agents.accounted import AccountedDenied
+    from supportops_platform.async_tasks.failures import failure_code
+
+    runtime=_triage_runtime(monkeypatch, AccountedDenied(reason), [])
+    with pytest.raises(PermanentFailure) as raised:
+        runtime.run_job({'job_id':'job-3','generation':0},'triage')
+    assert str(raised.value)==code
+    # The API reader passes the code through unchanged: it is on the allowlist.
+    assert failure_code(code)==code

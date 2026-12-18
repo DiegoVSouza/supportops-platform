@@ -33,6 +33,35 @@ class AccountedDenied(ValueError):
     """Content-free permanent denial; never a transport retry signal."""
 
 
+class NoEvidence(AccountedDenied):
+    """The researcher found nothing in the supplied sources that answers the ticket. A person takes it over; nothing broke."""
+
+
+# What a task reader may learn about a denial: a fixed code per reason, never the model's output or the ticket.
+DENIAL_CODES = {
+    "budget_exhausted": "budget_unavailable",
+    "budget_ledger_unavailable": "budget_unavailable",
+    "all_keys_rate_limited": "provider_unavailable",
+    "worker_contract": "model_contract",
+    "citation_contract": "model_contract",
+    "invalid_accounted_receipt": "model_contract",
+    "uncertain_or_invalid_attempt": "model_contract",
+    "retrieval_refused": "retrieval_refused",
+    "execution_limit": "execution_limit",
+    "input_bound": "execution_limit",
+    "incomplete_workflow": "execution_limit",
+    "workflow_stopped": "execution_limit",
+}
+
+
+def denial_code(error: AccountedDenied) -> str:
+    """The fixed failure code for a denial; unknown reasons stay generic."""
+    reason = str(error.args[0]) if error.args else ""
+    if reason.startswith("provider_status_"):
+        return "provider_unavailable"
+    return DENIAL_CODES.get(reason, "invalid_input")
+
+
 class Client:
     def __init__(self, path, operation, actor, ticket, citations, session, authorize, campaign="fixture-platform-v1"):
         self.path, self.operation, self.actor, self.ticket = path, operation, actor, ticket
