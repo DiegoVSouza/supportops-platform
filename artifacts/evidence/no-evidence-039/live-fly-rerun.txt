@@ -1,0 +1,6 @@
+2026-12-18 live rerun on Fly after deploying fd8dd69 (owner go)
+Console: supportops-lab-web, ticket e5f9cd71 ("Customer asked for a goodwill credit.")
+POST /api/v1/tasks 202
+GET /api/v1/tasks/4027881f-1412-4036-ab8d-b67dbe904478 200
+Analysis panel: "concluído" - "Encaminhado para um atendente: a base de conhecimento não tem um artigo que responda a este ticket."
+Before the fix the same ticket ended {"status":"failed","error":"invalid_input"} (task fceb9e25).

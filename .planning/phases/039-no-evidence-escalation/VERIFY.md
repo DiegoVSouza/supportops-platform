@@ -1,6 +1,6 @@
 # Verify
 
-Status: LOCAL PASS (2026-12-18). Deploy PENDING owner go.
+Status: PASS (2026-12-18). Deployed to Fly and confirmed on the failing ticket.
 
 | Check | Result | Evidence |
 |---|---|---|
@@ -9,6 +9,6 @@ Status: LOCAL PASS (2026-12-18). Deploy PENDING owner go.
 | Denials map to fixed allowlisted codes (8 cases) | PASS | `test_a_model_denial_reports_its_fixed_code_not_a_generic_input_error` |
 | Targeted tests | exit 0 | `artifacts/evidence/no-evidence-039/pytest.txt` |
 | `check_fast.py` | exit 0 | `artifacts/evidence/no-evidence-039/check-fast.txt` |
-| Fly deploy and re-run of ticket e5f9cd71 | PENDING owner go | — |
+| Fly deploy and re-run of ticket e5f9cd71 | PASS: task succeeded, handed to a support agent (was `invalid_input`) | `artifacts/evidence/no-evidence-039/live-fly-rerun.txt` |
 
 The root cause is inferred, not read: the model output is never stored. A re-run after deploy will show `escalated` if the inference holds, or the precise denial code if it does not.
