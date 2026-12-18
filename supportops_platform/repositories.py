@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from uuid import uuid4
 
-from .contracts import Approval, Principal, Ticket
+from .contracts import DEMO_ROLE, DEMO_TENANT, Approval, Principal, Ticket
 from .integrations.foundation import to_foundation_ticket
 from supportops_obs.instrumentation import traced_operation
 
@@ -93,7 +93,12 @@ class InMemoryStore:
             raise AuthorizationError("approval not found")
         if "approval:decide" not in principal.scopes or "approver" not in principal.roles:
             raise AuthorizationError("approver role and approval:decide scope required")
-        if approval.requested_by == principal.subject:
+        guided_simulation = (
+            principal.tenant_id == DEMO_TENANT
+            and {"agent", DEMO_ROLE} <= principal.roles
+            and approval.action == "issue_refund"
+        )
+        if approval.requested_by == principal.subject and not guided_simulation:
             raise AuthorizationError("requester cannot approve their own refund")
         if decision not in {"approved", "rejected"}:
             raise ValueError("decision must be approved or rejected")

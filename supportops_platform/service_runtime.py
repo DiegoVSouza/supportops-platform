@@ -28,7 +28,7 @@ from .async_tasks.durable import MANUAL_REFUND_PREFIX, DurableQueue
 from .agents.accounted import AccountedDenied, NoEvidence, denial_code
 from .async_tasks.failures import failure_code
 from .auth.rate_limit import RedisRateLimiter
-from .contracts import AuthorizationLeaseExpired
+from .contracts import DEMO_TENANT, AuthorizationLeaseExpired
 from .mcp.runtime import call_tool
 from .persistence import PostgresStore
 from .rag.postgres import PostgresRetriever
@@ -225,7 +225,7 @@ class ServiceWorker:
                 self.queue.expire(job["id"], job["generation"])
                 return {"authorization_expired": True}
             customer = self._customer_record(actor, ticket.customer_id)
-            invoice_id = "inv-a-1" if actor.tenant_id == "tenant-a" else "inv-b-1"
+            invoice_id = {"tenant-a": "inv-a-1", DEMO_TENANT: "inv-demo-1"}.get(actor.tenant_id, "inv-b-1")
             invoice = call_tool(actor, "lookup_invoice", {"invoice_id": invoice_id})
             result = {
                 "response": execution.result.decision.response,

@@ -1,4 +1,4 @@
-"""Seed the demo knowledge base for tenant-a and tenant-b.
+"""Seed the demo knowledge base for the lab tenants.
 
 Usage: P05_POSTGRES_DSN=postgresql://... python scripts/seed_demo_knowledge.py
 
@@ -9,6 +9,7 @@ The documents are short, original support articles written for the public demo. 
 import os
 import sys
 
+from supportops_platform.contracts import DEMO_TENANT
 from supportops_platform.rag.postgres import PostgresRetriever
 from supportops_platform.rag.retrieval import KnowledgeDocument
 
@@ -31,13 +32,14 @@ def main() -> int:
         return 2
     retriever = PostgresRetriever(dsn)
     chunks = 0
-    for doc_id, title, text in DOCS:
-        chunks += retriever.ingest(KnowledgeDocument(doc_id, "tenant-a", title, text))
+    for tenant in ("tenant-a", DEMO_TENANT):
+        for doc_id, title, text in DOCS:
+            chunks += retriever.ingest(KnowledgeDocument(doc_id, tenant, title, text))
     chunks += retriever.ingest(KnowledgeDocument(PRIVATE_B[0], "tenant-b", PRIVATE_B[1], PRIVATE_B[2]))
-    check = retriever.search("tenant-a", "I did not receive the password reset email")
-    leaked = [c for c in check if c.document_id.startswith("tenant-b")]
-    print(f"ingested {chunks} chunks; sample search returned {len(check)}; cross-tenant leak: {len(leaked)}")
-    return 1 if leaked or not check else 0
+    checks = [retriever.search(tenant, "I did not receive the password reset email") for tenant in ("tenant-a", DEMO_TENANT)]
+    leaked = sum(c.document_id.startswith("tenant-b") for results in checks for c in results)
+    print(f"ingested {chunks} chunks, sample searches returned {[len(results) for results in checks]}, cross-tenant leaks: {leaked}")
+    return 1 if leaked or not all(checks) else 0
 
 
 if __name__ == "__main__":

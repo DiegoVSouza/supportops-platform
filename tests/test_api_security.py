@@ -13,6 +13,10 @@ IDENTITIES = {
     "tenant-a-reader": ("reader-a", "tenant-a", ["viewer"], ["ticket:read"]),
     "tenant-a-dual": ("agent-a", "tenant-a", ["agent", "approver"], ["ticket:read", "ticket:write", "refund:request", "approval:decide"]),
     "tenant-b-agent": ("agent-b", "tenant-b", ["agent"], ["ticket:read", "ticket:write", "task:read", "task:write"]),
+    "demo-visitor": ("demo", "tenant-demo", ["agent", "approver", "demo-visitor"], ["ticket:read", "ticket:write", "refund:request", "approval:decide"]),
+    "demo-without-role": ("demo", "tenant-demo", ["agent", "approver"], ["approval:decide"]),
+    "demo-without-scope": ("demo", "tenant-demo", ["agent", "approver", "demo-visitor"], []),
+    "ordinary-with-demo-role": ("agent-a", "tenant-a", ["agent", "approver", "demo-visitor"], ["approval:decide"]),
 }
 
 
@@ -208,8 +212,34 @@ def test_refund_requester_cannot_approve_their_own_request() -> None:
         path, headers=auth_headers("tenant-a-dual"), json={"decision": "approved"}
     ).status_code == 403
     assert api.post(
+        path, headers=auth_headers("ordinary-with-demo-role"), json={"decision": "approved"}
+    ).status_code == 403
+    assert api.post(
         path, headers=auth_headers("tenant-a-approver"), json={"decision": "approved"}
     ).status_code == 200
+
+
+def test_demo_account_can_request_and_decide_its_own_simulated_refund() -> None:
+    api = client()
+    ticket_id = create_ticket(api, "demo-visitor")
+    headers = auth_headers("demo-visitor")
+    request = api.post(
+        f"/v1/tickets/{ticket_id}/refund-approvals",
+        headers={**headers, "Idempotency-Key": "demo-refund"},
+        json={"amount_cents": 2500},
+    )
+    assert request.status_code == 202
+    approval_id = request.json()["id"]
+    assert [row["id"] for row in api.get("/v1/approvals", headers=headers).json()] == [approval_id]
+    assert api.get("/v1/approvals", headers=auth_headers("tenant-a-approver")).json() == []
+    assert api.get(f"/v1/tickets/{ticket_id}", headers=auth_headers("tenant-a-agent")).status_code == 404
+    path = f"/v1/approvals/{approval_id}/decision"
+    for denied in ("tenant-a-approver", "demo-without-role", "demo-without-scope"):
+        assert api.post(path, headers=auth_headers(denied), json={"decision": "approved"}).status_code == 403
+    assert api.post(path, headers=headers, json={"decision": "approved"}).json() == {
+        "id": approval_id, "state": "approved",
+    }
+    assert api.post(path, headers=headers, json={"decision": "approved"}).status_code == 409
 
 
 def test_triage_returns_only_tenant_scoped_rag_citations() -> None:

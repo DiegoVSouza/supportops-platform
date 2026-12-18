@@ -11,7 +11,7 @@ from mcp.server.auth.provider import AccessToken, TokenVerifier
 from mcp.server.auth.settings import AuthSettings
 from pydantic import AnyHttpUrl
 
-from supportops_platform.contracts import Principal
+from supportops_platform.contracts import DEMO_TENANT, Principal
 from supportops_platform.integrations.toolkit import bounded_tool
 from supportops_platform.repositories import AuthorizationError
 
@@ -50,10 +50,12 @@ class LocalToolGateway:
         self.invoices = {
             "inv-a-1": MockInvoice("tenant-a", "inv-a-1", 2500, "paid"),
             "inv-b-1": MockInvoice("tenant-b", "inv-b-1", 9000, "paid"),
+            "inv-demo-1": MockInvoice(DEMO_TENANT, "inv-demo-1", 2500, "paid"),
         }
         self.customers = {
             ("tenant-a", "customer-a"): {"customer_id": "customer-a", "tier": "standard"},
             ("tenant-b", "customer-b"): {"customer_id": "customer-b", "tier": "standard"},
+            (DEMO_TENANT, "customer-demo"): {"customer_id": "customer-demo", "tier": "standard"},
         }
         self._invoice_tool = bounded_tool(
             "lookup_invoice", self._lookup_invoice_raw,

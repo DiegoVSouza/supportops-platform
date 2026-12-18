@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from enum import StrEnum
 from uuid import uuid4
 
+DEMO_TENANT = "tenant-demo"
+DEMO_ROLE = "demo-visitor"
 
 class TaskStatus(StrEnum):
     QUEUED = "queued"
