@@ -40,7 +40,8 @@ DEFAULT_CEILING_USD = Decimal("10")
 INPUT_USD_PER_MILLION = Decimal("0.075")
 OUTPUT_USD_PER_MILLION = Decimal("0.30")
 MAX_OUTPUT_TOKENS = 512
-MAX_INPUT_BYTES = 4096
+# The responder carries the ticket, three citations and three earlier outputs: about 3.8 KB on the live demo tickets.
+MAX_INPUT_BYTES = 8192
 STEPS = 4
 # Per-run limits handed to the toolkit's ExecutionLimits. They are policy values, not measurements.
 RUN_MAX_TOKENS = 8192

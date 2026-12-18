@@ -22,3 +22,12 @@ counted the short run as `incomplete_workflow`.
 
 4. A run the runner ends as `escalated`, with every call accounted, finishes: the task succeeds with
    `escalated: true` and a fixed hand-off response when the model wrote none. Any other short run stays a failure.
+
+## Addendum — responder input bound (2026-12-18)
+
+The "Não consigo entrar" example still ended `execution_limit` after the escalation fix: three settled calls and no
+responder reservation. Measured in the Fly container, the responder request for the live example tickets is about
+3.8 KB, above the demo's 4096 - 640 byte bound, so `input_bound` stopped it before any reservation.
+
+5. `MAX_INPUT_BYTES` for demo-live becomes 8192. The USD 10 ceiling, output cap, model and per-run token limit stay.
+   Worst-case reservation per call rises with it and is still released to the actual cost on settle.

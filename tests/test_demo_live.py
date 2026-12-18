@@ -371,3 +371,28 @@ def test_a_billing_escalation_finishes_the_run_early_instead_of_failing_it():
     assert run.result.stop_reason == "escalated"
     assert [s["agent"] for s in run.llm_steps] == ["classifier", "kb_researcher", "billing_agent"]
     assert [worker for _, worker in post.calls] == ["classifier", "kb_researcher", "billing_agent"]
+
+
+def test_a_responder_with_full_earlier_outputs_fits_the_input_bound():
+    long = Citation("doc-1", "Policy", "c-1", "x" * 220, 1.0)
+
+    class Wordy(FakePost):
+        def __call__(self, key, payload):
+            worker = json.loads(payload["messages"][1]["content"])["worker"]
+            self.calls.append((key, worker))
+            outputs = {
+                "classifier": {"category": "account_access", "summary": "s" * 300, "escalate": ""},
+                "kb_researcher": {"context": "k" * 600},
+                "billing_agent": {"context": "b" * 500, "escalate": ""},
+                "responder": {"response": "See [doc-1#c-1].", "approved": True},
+            }
+            return ProviderReply(json.dumps(outputs[worker]), MODEL, 900, 60, {})
+
+    class ThreeCitations:
+        def search(self, tenant_id, query, top_k=3):
+            return [long, long, long]
+
+    post = Wordy()
+    run = run_demo_triage(ticket(), ThreeCitations(), ledger=MemoryLedger(10_000_000), ring=ring(post))
+    assert [worker for _, worker in post.calls] == ["classifier", "kb_researcher", "billing_agent", "responder"]
+    assert run.result.stop_reason == "approved"
