@@ -10,7 +10,7 @@ import threading
 import pytest
 
 from supportops_platform.agents import demo_live
-from supportops_platform.agents.accounted import MODEL, AccountedDenied
+from supportops_platform.agents.accounted import FIELDS, MODEL, AccountedDenied
 from supportops_platform.agents.demo_live import (
     BudgetExhausted,
     KeyRing,
@@ -338,3 +338,19 @@ def test_empty_research_context_is_no_evidence_and_stops_before_billing():
     assert [worker for _, worker in post.calls] == ["classifier", "kb_researcher"]
     # Both calls happened and are paid; nothing is left reserved.
     assert ledger.spent_micro() == micro_usd(900, 60) + micro_usd(500, 40)
+
+
+def test_every_call_asks_the_provider_for_the_strict_worker_schema():
+    seen = []
+
+    def post(key, payload):
+        worker = json.loads(payload["messages"][1]["content"])["worker"]
+        seen.append((worker, payload["response_format"]))
+        return reply(worker)
+
+    run_demo_triage(ticket(), Retriever(), ledger=MemoryLedger(10_000_000), ring=ring(post))
+    assert [w for w, _ in seen] == ["classifier", "kb_researcher", "billing_agent", "responder"]
+    for worker, fmt in seen:
+        assert fmt["type"] == "json_schema" and fmt["json_schema"]["strict"] is True
+        schema = fmt["json_schema"]["schema"]
+        assert set(schema["required"]) == FIELDS[worker] and schema["additionalProperties"] is False

@@ -32,7 +32,7 @@ from supportops_agents.contracts import Ticket as AgentTicket
 from supportops_obs import LLMResponse, record_llm_call
 from supportops_toolkit.guardrails import ExecutionLimits, LimitExceeded, guard
 
-from supportops_platform.agents.accounted import FIELDS, MODEL, AccountedDenied, NoEvidence
+from supportops_platform.agents.accounted import FIELDS, MODEL, AccountedDenied, NoEvidence, response_format
 from supportops_platform.agents.triage import AgentTriageRun
 
 CAMPAIGN = "demo-live-v1"
@@ -373,7 +373,9 @@ class DemoClient:
             "temperature": 0,
             "reasoning_effort": "low",
             "include_reasoning": False,
-            "response_format": {"type": "json_object"},
+            # The provider enforces the worker contract (keys, types, category enum); json_object let the model
+            # drift from it on unanswerable tickets.
+            "response_format": response_format(agent),
         }
 
     def _complete(self, agent: str, state: Mapping[str, Any]) -> Mapping[str, Any]:
