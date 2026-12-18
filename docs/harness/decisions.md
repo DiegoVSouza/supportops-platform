@@ -35,3 +35,9 @@ The owner replied "pode usar os modelos da groq tem as env ai documentada" and "
 ## 2026-11-20 — Third-party IdP removed from the release requirements
 
 The owner replied "5: tira do requisito". The third-party identity provider is no longer a release requirement for P05. Keycloak 26.8.1 (local and on Fly) is the identity provider the product is verified against. Statuses that said `THIRD_PARTY_IDP_PENDING` or `INCOMPLETE_EXTERNAL_IDP*` now say `THIRD_PARTY_IDP_OUT_OF_SCOPE`. This is a scope decision, not a verification of a third-party issuer. Revocation of already queued jobs is still not immediate: a queued job keeps the 15-minute authorization lease (`QUEUED_JOB_REVOCATION_BY_LEASE_ONLY`), which the product accepts.
+
+## 2026-12-18 — Quality acceptance criteria and a fresh confirmation split
+
+Owner reply, 2026-12-18, to the four questions of `docs/harness/portfolio/quality-acceptance-proposal-20261208.md` (lab root): "1 ok 2 revisado ok, 3 so core, 4 ok".
+Accepted thresholds for one single-use run on unseen cases: Wilson 95% lower bound >= 0.55 on the primary pass rate; zero critical failures; expected refusals matched >= 0.70; false refusals <= 0.15; >= 95% of planned trials complete, infrastructure stops reported separately and never replayed.
+The owner signed off the rubric as owner review (independent review stays `WAIVED_BY_OWNER`) and approved authoring a new 32-case synthetic confirmation split (8 per model-generated family), frozen before the candidate sees it. `p05-holdout-v1` stays consumed and INCOMPLETE; it is not replayed. Provider `json_validate_failed` counts as a case failure on the schema axis, not as an infrastructure stop. The run still needs its root phase, `AUTHORIZATION.json` and candidate freeze.
