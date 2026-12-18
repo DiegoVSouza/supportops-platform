@@ -349,3 +349,22 @@ def test_a_model_denial_reports_its_fixed_code_not_a_generic_input_error(monkeyp
     assert str(raised.value)==code
     # The API reader passes the code through unchanged: it is on the allowlist.
     assert failure_code(code)==code
+
+
+def test_an_escalated_run_finishes_as_handed_to_a_person(monkeypatch):
+    import supportops_platform.service_runtime as service_runtime
+    from types import SimpleNamespace
+
+    finished=[]
+    runtime=_triage_runtime(monkeypatch, None, finished)
+    decision=SimpleNamespace(response='')
+    execution=SimpleNamespace(result=SimpleNamespace(decision=decision,stop_reason='escalated',trace=[1,2,3]),
+                              citations=(),live_metrics=None,llm_steps=None)
+    monkeypatch.setattr(service_runtime,'run_configured_triage',lambda *_args,**_kwargs: execution)
+    monkeypatch.setattr(service_runtime,'call_tool',lambda *_args,**_kwargs: {'invoice_id':'inv-a-1'})
+    runtime._customer_record=lambda *_: {'id':'customer-a'}
+    runtime.queue.actor=lambda _: SimpleNamespace(tenant_id='tenant-a')
+    result=runtime.run_job({'job_id':'job-3','generation':0},'triage')
+    assert result['escalated'] is True and result['stop_reason']=='escalated'
+    assert result['response']=='The agents handed this ticket to a support agent.'
+    assert finished==[('job-3','succeeded',result)]

@@ -354,3 +354,20 @@ def test_every_call_asks_the_provider_for_the_strict_worker_schema():
         assert fmt["type"] == "json_schema" and fmt["json_schema"]["strict"] is True
         schema = fmt["json_schema"]["schema"]
         assert set(schema["required"]) == FIELDS[worker] and schema["additionalProperties"] is False
+
+
+def test_a_billing_escalation_finishes_the_run_early_instead_of_failing_it():
+    class Escalates(FakePost):
+        def __call__(self, key, payload):
+            worker = json.loads(payload["messages"][1]["content"])["worker"]
+            if worker == "billing_agent":
+                self.calls.append((key, worker))
+                return ProviderReply(json.dumps({"context": "needs review", "escalate": "human billing approval"}),
+                                     MODEL, 600, 50, {})
+            return super().__call__(key, payload)
+
+    post = Escalates()
+    run = run_demo_triage(ticket(), Retriever(), ledger=MemoryLedger(10_000_000), ring=ring(post))
+    assert run.result.stop_reason == "escalated"
+    assert [s["agent"] for s in run.llm_steps] == ["classifier", "kb_researcher", "billing_agent"]
+    assert [worker for _, worker in post.calls] == ["classifier", "kb_researcher", "billing_agent"]

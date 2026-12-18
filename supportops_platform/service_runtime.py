@@ -240,6 +240,10 @@ class ServiceWorker:
                     trace.get_current_span().get_span_context().trace_id, "032x"
                 ),
             }
+            if execution.result.stop_reason == "escalated":
+                # A worker asked for a person. The run finished; it did not fail.
+                result["escalated"] = True
+                result["response"] = result["response"] or "The agents handed this ticket to a support agent."
             if execution.live_metrics is not None:
                 result.update(
                     provider="groq",

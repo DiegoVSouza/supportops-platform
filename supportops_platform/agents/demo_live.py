@@ -478,7 +478,9 @@ def run_demo_triage(ticket, retriever, *, ledger: Ledger, ring: KeyRing) -> Agen
     client = DemoClient(ledger, ring, citations)
     agent_ticket = AgentTicket(ticket.id, ticket.subject, ticket.body, ticket.customer_id)
     result = get_runner("core").run(agent_ticket, llm=client, max_steps=STEPS)
-    if len(client.steps) != STEPS:
+    # A worker that escalates ends the run early on purpose: a person takes the ticket. Any other short run is a defect.
+    escalated = result.stop_reason == "escalated" and len(client.steps) == len(result.trace)
+    if len(client.steps) != STEPS and not escalated:
         raise AccountedDenied("incomplete_workflow")
     record = getattr(ledger, "record_run", None)
     if record is not None:
