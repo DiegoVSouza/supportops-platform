@@ -1,0 +1,3 @@
+Command: run_live_campaign.py --stage confirmation --campaign p05-confirm-v1 --execute-fixture --max-trials 99 --output-dir <tmp>
+{"status": "COMPLETE", "ran": 32, "remaining": 0, "provenance": "fixture", "passed": 32, "trials": 32}
+exit_code=0

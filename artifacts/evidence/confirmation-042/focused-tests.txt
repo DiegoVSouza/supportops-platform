@@ -1,0 +1,4 @@
+Command: pytest tests/test_confirmation_split.py tests/test_campaign_execution.py tests/test_campaign_corpus.py tests/test_campaign_observe.py tests/test_campaign_specs.py tests/test_live_campaign_preparation.py tests/test_campaign_ledger.py -q
+........................................................................ [ 96%]
+...                                                                      [100%]
+exit_code=0

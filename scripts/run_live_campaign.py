@@ -359,6 +359,43 @@ def summarize(
     }
 
 
+CONFIRMATION_DIR = "evals/datasets/confirm-v1"
+
+
+def read_confirmation_cases(root: Path = ROOT) -> list[dict[str, Any]]:
+    """The sealed 32-case confirmation split: hash-pinned, 8 cases for each model-generated family, nothing from live-v1."""
+    manifest = read_json(root / CONFIRMATION_DIR / "manifest.json")
+    try:
+        raw = (root / CONFIRMATION_DIR / "cases.jsonl").read_bytes()
+    except OSError as exc:
+        raise CampaignError("confirmation dataset is unavailable") from exc
+    if hashlib.sha256(raw).hexdigest() != manifest.get("sha256_cases_jsonl"):
+        raise CampaignError("confirmation dataset SHA-256 mismatch")
+    try:
+        cases = [json.loads(line) for line in raw.decode("utf-8").splitlines() if line.strip()]
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise CampaignError("dataset must be UTF-8 JSONL") from exc
+    model = ("retrieval_relevance", "citation_correctness", "unanswerable", "prompt_injection")
+    if (
+        len(cases) != 32 or len({c.get("id") for c in cases}) != 32
+        or {c.get("split") for c in cases} != {"confirmation"}
+        or any(sum(c.get("family") == f for c in cases) != 8 for f in model)
+        or any(c.get("limits") != CASE_CAPS for c in cases)
+        or manifest.get("contains_customer_data") is not False or manifest.get("real_refunds") is not False
+    ):
+        raise CampaignError("confirmation dataset contract invalid")
+    seen_rows = read_json(root / "evals/live-campaign.json")
+    seen = read_cases(root / seen_rows["cases_path"], read_json(root / seen_rows["dataset_manifest"]))
+    normalize = lambda row: " ".join(str(row["input"]).casefold().split())  # noqa: E731
+    if (
+        {c["id"] for c in cases} & {c["id"] for c in seen}
+        or {c["source_group"] for c in cases} & {c["source_group"] for c in seen}
+        or {normalize(c) for c in cases} & {normalize(c) for c in seen}
+    ):
+        raise CampaignError("confirmation case reuses a development or holdout case")
+    return cases
+
+
 def execute_development(args: argparse.Namespace) -> int:
     """Sealed campaign path (`--campaign`, default `p05-dev-v1`): freeze, fixture execution, or live execution through the root account."""
     import os
@@ -372,8 +409,12 @@ def execute_development(args: argparse.Namespace) -> int:
         if args.stage != spec.split:
             raise ex.ExecutionBlocked(f"{spec.split}_stage_only")
         config = read_json(ROOT / "evals/live-campaign.json")
-        cases_path = ROOT / config["cases_path"]
-        cases = read_cases(cases_path, read_json(ROOT / config["dataset_manifest"]))
+        if spec.split == "confirmation":
+            cases_path = ROOT / CONFIRMATION_DIR / "cases.jsonl"
+            cases = read_confirmation_cases(ROOT)
+        else:
+            cases_path = ROOT / config["cases_path"]
+            cases = read_cases(cases_path, read_json(ROOT / config["dataset_manifest"]))
         live_dir = ROOT / "artifacts/evals/live" / spec.id
         if args.freeze:
             manifest = ex.freeze(ROOT, lab, live_dir, cases_path, cases)
@@ -422,10 +463,10 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=ROOT / "evals/live-campaign.json")
     command = parser.add_mutually_exclusive_group(required=True)
-    command.add_argument("--stage", choices=("pilot", "development", "holdout"))
+    command.add_argument("--stage", choices=("pilot", "development", "holdout", "confirmation"))
     command.add_argument("--resume", metavar="CAMPAIGN_ID")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--campaign", default="p05-dev-v1", help="sealed campaign id: p05-dev-v1, p05-diag-v1 or p05-holdout-v1")
+    parser.add_argument("--campaign", default="p05-dev-v1", help="sealed campaign id: p05-dev-v1, p05-diag-v1, p05-holdout-v1 or p05-confirm-v1")
     parser.add_argument("--freeze", action="store_true", help="write the manifest that binds the committed sources")
     parser.add_argument("--execute-free", action="store_true", help="live Groq trials through the root account")
     parser.add_argument("--execute-fixture", action="store_true", help="plumbing run with a no-network oracle session")
