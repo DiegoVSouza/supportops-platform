@@ -57,3 +57,13 @@ After the `p05-confirm-v1` stop, phase 043 adds the content-free `client_excepti
 ## 2026-12-21 — Citation prompt tightened before `p05-confirm-v2`
 
 Owner reply "ajusta o prompt antes". Phase 044 changes one sentence of the accounted responder system prompt so it demands a supplied source id copied exactly inside square brackets (`[DOC#CHUNK]`). Motivation: 5 of 25 confirm-v1 trials failed `citation_contract`. The cause is a hypothesis, because raw provider output is not stored. Whether the change helps is PENDING until a confirm-v2 run, which needs a fresh owner go. Thresholds, gate and datasets are unchanged. Candidate fingerprint changes, so the freeze happens after the new commit.
+
+## 2026-12-21 — Confirmation run `p05-confirm-v2` stopped INCOMPLETE before any provider call
+
+Run on the owner's go (replies "faz" and "pode fazer"; lab phase 072 authorization). It stopped on the first case, `retrieval_relevance-d01`, with 0 provider calls: `client_exception` = `AccountBlocked` / `free_request_day_checkpoint`, raised by the root account guard. No v2 case reached the provider, so the split content was not exposed. `stop.json` forbids replay and the authorization is single use; nothing was replayed or worked around.
+
+Cause, from recorded files: the provider's free daily request limit is 100 (`request_limit` 100 in the recorded feedback of the confirm-v1 calls; `remaining_requests` went 99 down to 80 across 100 calls). The guard took the lower of its own 1000 and the provider's 100. `p05-confirm-v1` used 100 requests within the last 24 hours, so the guard refused request 101. The 128 requests the campaign needs (4 workers per case, 32 cases) can never fit one 24-hour window at 100 per day. The phase 071 and 072 packages budgeted tokens and cost against the owner's cap and the 200k tokens per day window, and did not budget requests against this limit. That was my planning error.
+
+Probable consequence for confirm-v1, not proven because its stop cause was not recorded: its stop at case c02 after exactly 100 calls is the same checkpoint, not a model or infrastructure fault. The v1 failure counts and rates stay as reported.
+
+Whether a prompt change helps citations is still PENDING; no model output exists for the new prompt. Statuses in `feature_list.json` unchanged; portfolio stays 23 of 26.
