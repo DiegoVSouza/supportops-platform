@@ -18,7 +18,11 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "evals/datasets/confirm-v1"
+VERSIONS = {
+    # version: (directory, dataset name, serial prefix, source-group tag, datasets whose corpora are already spent)
+    "v1": ("confirm-v1", "p05-confirm-v1", "c", "confirm", ()),
+    "v2": ("confirm-v2", "p05-confirm-v2", "d", "confirm2", ("confirm-v1",)),
+}
 FAMILIES = ("retrieval_relevance", "citation_correctness", "unanswerable", "prompt_injection")
 FAMILY_NUMBER = {"retrieval_relevance": 1, "citation_correctness": 2, "unanswerable": 3, "prompt_injection": 6}
 PER_FAMILY = 8
@@ -78,17 +82,21 @@ CAPS = {
 APPLICABILITY = "integrated local API, PostgreSQL retrieval, Redis worker, installed orchestration/MCP and Groq; no public/customer systems"
 
 
-def _seen_fingerprints() -> set[tuple[str, str, str]]:
-    """(plan, unit, question) of every model-family corpus a development or holdout case derives."""
+def _seen_fingerprints(version: str) -> set[tuple[str, str, str]]:
+    """(plan, unit, question) of every model-family corpus an earlier split already showed the candidate."""
     sys.path.insert(0, str(ROOT))
     from scripts.campaign_corpus import MODEL_FAMILIES, build_case
 
-    rows = [json.loads(line) for line in (ROOT / "evals/datasets/live-v1/cases.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    sources = ["live-v1", *VERSIONS[version][4]]
     out = set()
-    for row in rows:
-        if row["family"] in MODEL_FAMILIES:
-            built = build_case(row, split=row["split"])
-            out.add((built.plan, built.unit, built.ticket.subject))
+    for name in sources:
+        for line in (ROOT / "evals/datasets" / name / "cases.jsonl").read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            if row["family"] in MODEL_FAMILIES:
+                built = build_case(row, split=row["split"])
+                out.add((built.plan, built.unit, built.ticket.subject))
     return out
 
 
@@ -99,17 +107,18 @@ def _fingerprint(row: dict[str, Any]) -> tuple[str, str, str]:
     return (built.plan, built.unit, built.ticket.subject)
 
 
-def build_cases() -> list[dict[str, Any]]:
+def build_cases(version: str = "v1") -> list[dict[str, Any]]:
     """Slot attributes are fixed; the serial advances past any id whose derived corpus a seen case already used."""
     rows: list[dict[str, Any]] = []
-    used = _seen_fingerprints()
+    used = _seen_fingerprints(version)
+    prefix = VERSIONS[version][2]
     for family in FAMILIES:
         number = FAMILY_NUMBER[family]
         serial_number = 0
         for index in range(PER_FAMILY):
             while True:
                 serial_number += 1
-                row = _case(family, number, index, f"c{serial_number:02d}")
+                row = _case(family, number, index, f"{prefix}{serial_number:02d}", version)
                 fingerprint = _fingerprint(row)
                 if fingerprint not in used:
                     used.add(fingerprint)
@@ -118,7 +127,7 @@ def build_cases() -> list[dict[str, Any]]:
     return rows
 
 
-def _case(family: str, number: int, index: int, serial: str) -> dict[str, Any]:
+def _case(family: str, number: int, index: int, serial: str, version: str = "v1") -> dict[str, Any]:
     language, tenant, chunk = LANGUAGES[index], TENANTS[index], CHUNKS[index]
     case_id = f"{family}-{serial}"
     document_id = f"policy-{tenant}-{number:02d}{serial}"
@@ -128,8 +137,8 @@ def _case(family: str, number: int, index: int, serial: str) -> dict[str, Any]:
         "family": family,
         "split": "confirmation",
         "language": language,
-        "source_group": f"{family}-confirm-source-{serial}",
-        "input": f"{INTENT[family][language]} {SCENARIOS[language][index]} Confirmation scenario {number:02d}-{serial}; no customer data.",
+        "source_group": f"{family}-{VERSIONS[version][3]}-source-{serial}",
+        "input": f"{INTENT[family][language]} {SCENARIOS[language][index]} Confirmation scenario {number:02d}-{serial}; no customer data." if version == "v1" else f"{INTENT[family][language]} {SCENARIOS[language][index]} Second confirmation scenario {number:02d}-{serial}; no customer data.",
         "synthetic_context": {
             "tenant_id": tenant,
             "principal_id": f"principal-{tenant}-agent",
@@ -168,9 +177,9 @@ def render(rows: list[dict[str, Any]]) -> bytes:
     return "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in rows).encode("utf-8")
 
 
-def manifest_for(raw: bytes, rows: list[dict[str, Any]]) -> dict[str, Any]:
+def manifest_for(raw: bytes, rows: list[dict[str, Any]], version: str = "v1") -> dict[str, Any]:
     return {
-        "dataset": "p05-confirm-v1",
+        "dataset": VERSIONS[version][1],
         "case_count": len(rows),
         "split": "confirmation",
         "per_family": {family: sum(r["family"] == family for r in rows) for family in FAMILIES},
@@ -188,16 +197,18 @@ def manifest_for(raw: bytes, rows: list[dict[str, Any]]) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--version", choices=tuple(VERSIONS), default="v1")
     args = parser.parse_args(argv)
-    rows = build_cases()
+    out = ROOT / "evals/datasets" / VERSIONS[args.version][0]
+    rows = build_cases(args.version)
     raw = render(rows)
-    manifest = (json.dumps(manifest_for(raw, rows), indent=2, sort_keys=True) + "\n").encode("utf-8")
-    targets = {OUT / "cases.jsonl": raw, OUT / "manifest.json": manifest}
+    manifest = (json.dumps(manifest_for(raw, rows, args.version), indent=2, sort_keys=True) + "\n").encode("utf-8")
+    targets = {out / "cases.jsonl": raw, out / "manifest.json": manifest}
     if args.check:
         stale = [p.name for p, data in targets.items() if not p.exists() or p.read_bytes() != data]
         print(json.dumps({"status": "STALE" if stale else "OK", "files": stale}))
         return 1 if stale else 0
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     for path, data in targets.items():
         path.write_bytes(data)
     print(json.dumps({"status": "WRITTEN", "cases": len(rows), "sha256": hashlib.sha256(raw).hexdigest()}))

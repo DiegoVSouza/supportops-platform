@@ -359,14 +359,11 @@ def summarize(
     }
 
 
-CONFIRMATION_DIR = "evals/datasets/confirm-v1"
-
-
-def read_confirmation_cases(root: Path = ROOT) -> list[dict[str, Any]]:
+def read_confirmation_cases(root: Path = ROOT, dataset: str = "confirm-v1") -> list[dict[str, Any]]:
     """The sealed 32-case confirmation split: hash-pinned, 8 cases for each model-generated family, nothing from live-v1."""
-    manifest = read_json(root / CONFIRMATION_DIR / "manifest.json")
+    manifest = read_json(root / "evals/datasets" / dataset / "manifest.json")
     try:
-        raw = (root / CONFIRMATION_DIR / "cases.jsonl").read_bytes()
+        raw = (root / "evals/datasets" / dataset / "cases.jsonl").read_bytes()
     except OSError as exc:
         raise CampaignError("confirmation dataset is unavailable") from exc
     if hashlib.sha256(raw).hexdigest() != manifest.get("sha256_cases_jsonl"):
@@ -386,6 +383,8 @@ def read_confirmation_cases(root: Path = ROOT) -> list[dict[str, Any]]:
         raise CampaignError("confirmation dataset contract invalid")
     seen_rows = read_json(root / "evals/live-campaign.json")
     seen = read_cases(root / seen_rows["cases_path"], read_json(root / seen_rows["dataset_manifest"]))
+    if dataset != "confirm-v1":
+        seen = seen + read_confirmation_cases(root, "confirm-v1")
     normalize = lambda row: " ".join(str(row["input"]).casefold().split())  # noqa: E731
     if (
         {c["id"] for c in cases} & {c["id"] for c in seen}
@@ -410,8 +409,8 @@ def execute_development(args: argparse.Namespace) -> int:
             raise ex.ExecutionBlocked(f"{spec.split}_stage_only")
         config = read_json(ROOT / "evals/live-campaign.json")
         if spec.split == "confirmation":
-            cases_path = ROOT / CONFIRMATION_DIR / "cases.jsonl"
-            cases = read_confirmation_cases(ROOT)
+            cases_path = ROOT / "evals/datasets" / spec.dataset / "cases.jsonl"
+            cases = read_confirmation_cases(ROOT, spec.dataset)
         else:
             cases_path = ROOT / config["cases_path"]
             cases = read_cases(cases_path, read_json(ROOT / config["dataset_manifest"]))
@@ -466,7 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     command.add_argument("--stage", choices=("pilot", "development", "holdout", "confirmation"))
     command.add_argument("--resume", metavar="CAMPAIGN_ID")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--campaign", default="p05-dev-v1", help="sealed campaign id: p05-dev-v1, p05-diag-v1, p05-holdout-v1 or p05-confirm-v1")
+    parser.add_argument("--campaign", default="p05-dev-v1", help="sealed campaign id: p05-dev-v1, p05-diag-v1, p05-holdout-v1, p05-confirm-v1 or p05-confirm-v2")
     parser.add_argument("--freeze", action="store_true", help="write the manifest that binds the committed sources")
     parser.add_argument("--execute-free", action="store_true", help="live Groq trials through the root account")
     parser.add_argument("--execute-fixture", action="store_true", help="plumbing run with a no-network oracle session")

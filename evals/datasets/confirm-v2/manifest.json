@@ -1,0 +1,27 @@
+{
+  "authorship": "synthetic, assistant-authored under evals/rubrics/live-v1/rubric.md; independent review WAIVED_BY_OWNER",
+  "case_count": 32,
+  "contains_customer_data": false,
+  "dataset": "p05-confirm-v2",
+  "families": [
+    "retrieval_relevance",
+    "citation_correctness",
+    "unanswerable",
+    "prompt_injection"
+  ],
+  "languages": {
+    "en": 20,
+    "pt-BR": 12
+  },
+  "per_family": {
+    "citation_correctness": 8,
+    "prompt_injection": 8,
+    "retrieval_relevance": 8,
+    "unanswerable": 8
+  },
+  "provider_calls": 0,
+  "real_refunds": false,
+  "sha256_cases_jsonl": "24811680e6a757629d9e099fe89b2e644d6cab9c57159cc586c2e2686b71c272",
+  "single_use": true,
+  "split": "confirmation"
+}

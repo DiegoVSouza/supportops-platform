@@ -18,6 +18,7 @@ LAB = ROOT.parents[1]
 CONFIG = read_json(ROOT / "evals/live-campaign.json")
 SEEN = read_cases(ROOT / CONFIG["cases_path"], read_json(ROOT / CONFIG["dataset_manifest"]))
 CONFIRM = read_confirmation_cases(ROOT)
+CONFIRM_V2 = read_confirmation_cases(ROOT, "confirm-v2")
 
 
 def seen_model_cases() -> list[dict]:
@@ -89,6 +90,10 @@ class ConfirmationDatasetTests(unittest.TestCase):
 
 def built_by_ticket() -> dict:
     return {b.ticket.id: b for b in (build_case(c, split="confirmation") for c in CONFIRM)}
+
+
+def built_by_ticket_v2() -> dict:
+    return {b.ticket.id: b for b in (build_case(c, split="confirmation") for c in CONFIRM_V2)}
 
 
 class ConfirmationRunTests(unittest.TestCase):
@@ -174,6 +179,65 @@ class ConfirmationRunTests(unittest.TestCase):
         with self.assertRaises(ex.ExecutionBlocked):
             self.run_campaign(Other(built_by_ticket()), 1)
         self.assertTrue((self.out / "stop.json").exists())
+
+
+class GenericStopDiagnosticTests(unittest.TestCase):
+    def test_a_generic_client_exception_names_its_type_and_never_its_message(self) -> None:
+        class Broken(ex.OracleFixtureSession):
+            def complete(self, envelope):
+                raise RuntimeError("PRIVATE-PROVIDER-DETAIL")
+
+        ex.use_campaign("p05-confirm-v2")
+        self.addCleanup(ex.use_campaign, "p05-dev-v1")
+        with tempfile.TemporaryDirectory(prefix="p05-diag-") as tmp:
+            session = Broken(built_by_ticket_v2())
+            with self.assertRaises(ex.ExecutionBlocked):
+                ex.execute_campaign(cases=CONFIRM_V2, session=session, out_dir=Path(tmp), usage_reader=session.usage_for,
+                                    max_trials=1, min_gap_seconds=0, sleep=lambda _s: None)
+            stop = json.loads((Path(tmp) / "stop.json").read_text())
+            self.assertEqual(stop["reason"], "uncertain_or_invalid_attempt")
+            self.assertEqual(stop["client_exception"], {"type": "RuntimeError"})
+            self.assertNotIn("PRIVATE", json.dumps(stop))
+
+    def test_a_fixed_word_reason_is_kept(self) -> None:
+        class Blocked(Exception):
+            pass
+
+        self.assertEqual(ex.exception_diagnostic(Blocked("operational_allocation_exhausted")),
+                         {"type": "Blocked", "reason": "operational_allocation_exhausted"})
+        self.assertEqual(ex.exception_diagnostic(Blocked("Free text with PRIVATE data")), {"type": "Blocked"})
+        self.assertIsNone(ex.exception_diagnostic(None))
+
+
+class ConfirmationV2Tests(unittest.TestCase):
+    def test_v2_is_fresh_against_live_v1_and_confirm_v1(self) -> None:
+        self.assertEqual(len(CONFIRM_V2), 32)
+        for family in MODEL_FAMILIES:
+            self.assertEqual(sum(c["family"] == family for c in CONFIRM_V2), 8)
+        spent = SEEN + CONFIRM
+        for key in ("id", "source_group"):
+            self.assertFalse({c[key] for c in CONFIRM_V2} & {c[key] for c in spent}, key)
+        norm = lambda c: " ".join(c["input"].casefold().split())  # noqa: E731
+        self.assertFalse({norm(c) for c in CONFIRM_V2} & {norm(c) for c in spent})
+
+        def key(case, split):
+            b = build_case(dict(case, split=split), split=split)
+            return (b.plan, b.unit, b.ticket.subject)
+
+        seen = {key(c, c["split"]) for c in spent if c["family"] in MODEL_FAMILIES}
+        fresh = [key(c, "confirmation") for c in CONFIRM_V2]
+        self.assertEqual(len(set(fresh)), 32)
+        self.assertFalse(set(fresh) & seen)
+
+    def test_v2_spec_is_sealed_and_distinct(self) -> None:
+        spec = ex.SPECS["p05-confirm-v2"]
+        self.assertEqual((spec.split, spec.max_requests, spec.dataset), ("confirmation", 128, "confirm-v2"))
+        self.assertTrue(spec.authorization.endswith("072-p05-confirmation-campaign-v2/AUTHORIZATION.json"))
+        self.assertEqual(ex.SPECS["p05-confirm-v1"].dataset, "confirm-v1")
+
+    def test_files_match_the_generator(self) -> None:
+        self.assertEqual(author.main(["--check", "--version", "v2"]), 0)
+        self.assertEqual(author.main(["--check"]), 0)
 
 
 class GateTests(unittest.TestCase):

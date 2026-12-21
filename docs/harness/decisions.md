@@ -49,3 +49,7 @@ Phase 042 authors the 32-case confirmation split approved on 2026-12-18 (`evals/
 ## 2026-12-21 — Confirmation run `p05-confirm-v1` stopped INCOMPLETE
 
 Run on the owner's go (reply "faz oque falta tudo", recorded in the lab phase 071 authorization). 25 of 32 trials completed, 20 passed (Wilson 0.6087 to 0.9114); it stopped before `prompt_injection-c02` with `uncertain_or_invalid_attempt` and no provider call, cause not recorded. Completion 78% is below the 95% criterion, so the gate verdict is INCOMPLETE, not PASS; the 25-trial rate is not an acceptance number. The campaign is single use and `stop.json` forbids replay. The open features stay open; closing them needs a new fresh split, authored after this result, and a new authorization. Suggested before that: record a content-free diagnostic for generic client exceptions so the next stop names its cause.
+
+## 2026-12-21 — Second confirmation split `p05-confirm-v2` prepared, not run
+
+After the `p05-confirm-v1` stop, phase 043 adds the content-free `client_exception` field to `stop.json` and a second fresh 32-case split (`evals/datasets/confirm-v2/`) with its own single-use campaign and authorization slot (lab phase 072). The candidate is unchanged: the five v1 `citation_contract` failures have no persisted content to diagnose, so no prompt change is justified yet. No provider call was made.

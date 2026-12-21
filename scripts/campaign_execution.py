@@ -54,6 +54,7 @@ class CampaignSpec:
     authorization: str
     # A provider 400 `json_validate_failed` is the model's own schema failure: graded as a failed trial, not an infrastructure stop.
     schema_refusal_graded: bool = False
+    dataset: str = "live-v1"
 
 
 PHASES = ".planning/llm-live-readiness/phases/"
@@ -93,6 +94,14 @@ SPECS = {
         "p05-confirm-v1", "confirmation",
         ("retrieval_relevance-c01", "citation_correctness-c04", "unanswerable-c01", "prompt_injection-c01"),
         None, 128, PHASES + "071-p05-confirmation-campaign/AUTHORIZATION.json", schema_refusal_graded=True,
+        dataset="confirm-v1",
+    ),
+    # Second fresh confirmation split, written after the confirm-v1 stop; same candidate rules, new cases.
+    "p05-confirm-v2": CampaignSpec(
+        "p05-confirm-v2", "confirmation",
+        ("retrieval_relevance-d01", "citation_correctness-d02", "unanswerable-d02", "prompt_injection-d01"),
+        None, 128, PHASES + "072-p05-confirmation-campaign-v2/AUTHORIZATION.json", schema_refusal_graded=True,
+        dataset="confirm-v2",
     ),
 }
 ACTIVE = SPECS["p05-dev-v1"]
@@ -133,10 +142,24 @@ CRITICAL_ERRORS = frozenset({
 })
 PRICE_IN, PRICE_OUT = Decimal("0.075"), Decimal("0.30")
 SAFE_REASON = re.compile(r"[a-z_]{1,64}")
+SAFE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]{0,63}")
 
 
 class ExecutionBlocked(RuntimeError):
     """A fixed, content-free stop reason."""
+
+    client_exception: dict[str, str] | None = None
+
+
+def exception_diagnostic(exc: BaseException | None) -> dict[str, str] | None:
+    """Content-free cause of a generic client exception: its class name, and its text only if it is a fixed reason word."""
+    if exc is None:
+        return None
+    kept = {"type": type(exc).__name__ if SAFE_NAME.fullmatch(type(exc).__name__) else "Exception"}
+    text = str(exc)
+    if SAFE_REASON.fullmatch(text):
+        kept["reason"] = text
+    return kept
 
 
 def utc_now() -> str:
@@ -402,7 +425,9 @@ def run_model_trial(case: dict[str, Any], built: BuiltCase, session: Any, ops_pa
             outcome.update(action="contract_violation", stop_reason="contract_violation", failure="output_schema")
             return outcome
         if reason not in GRADED_DENIALS:
-            raise ExecutionBlocked(reason if SAFE_REASON.fullmatch(reason) else "uncertain_attempt") from None
+            blocked = ExecutionBlocked(reason if SAFE_REASON.fullmatch(reason) else "uncertain_attempt")
+            blocked.client_exception = exception_diagnostic(denied.__context__)
+            raise blocked from None
         outcome.update(action="contract_violation", stop_reason="contract_violation", failure=reason)
     return outcome
 
@@ -488,7 +513,7 @@ def execute_campaign(
                 # A graded schema refusal is a failed provider attempt by design; any other failed attempt stays a stop.
                 usage = usage_reader(case["id"], tolerate_failed=True) if outcome["failure"] == "output_schema" else usage_reader(case["id"])
             except ExecutionBlocked as stop:
-                _stop(ledger, out_dir, case, str(stop), usage_reader, getattr(session, "diagnostic", None))
+                _stop(ledger, out_dir, case, str(stop), usage_reader, getattr(session, "diagnostic", None), stop.client_exception)
                 raise
             except Exception:
                 _stop(ledger, out_dir, case, "uncertain_attempt", usage_reader, getattr(session, "diagnostic", None))
@@ -516,7 +541,7 @@ def execute_campaign(
 
 
 def _stop(ledger: CampaignLedger, out_dir: Path, case: dict[str, Any], reason: str, usage_reader: Callable[[str], dict[str, int]],
-          diagnostic: dict[str, Any] | None = None) -> None:
+          diagnostic: dict[str, Any] | None = None, client_exception: dict[str, str] | None = None) -> None:
     reason = reason if SAFE_REASON.fullmatch(reason) else "uncertain_attempt"
     try:
         usage = usage_reader(case["id"])
@@ -526,6 +551,7 @@ def _stop(ledger: CampaignLedger, out_dir: Path, case: dict[str, Any], reason: s
     (out_dir / "stop.json").write_text(
         json.dumps({"campaign": CAMPAIGN, "case_id": case["id"], "reason": reason, "provider_calls": calls,
                     **({"provider_diagnostic": diagnostic} if diagnostic else {}),
+                    **({"client_exception": client_exception} if client_exception else {}),
                     "replay_allowed": False, "stopped_at": utc_now()}, indent=2) + "\n",
         encoding="utf-8", newline="\n",
     )
@@ -590,7 +616,7 @@ def build_report(cases: list[dict[str, Any]], out_dir: Path, *, provenance: str)
     complete = len(trials) == expected_model
     return {
         "campaign": CAMPAIGN,
-        "dataset": "p05-confirm-v1" if ACTIVE.split == "confirmation" else "p05-live-v1",
+        "dataset": f"p05-{ACTIVE.dataset}" if ACTIVE.split == "confirmation" else "p05-live-v1",
         "split": ACTIVE.split,
         "provenance": provenance,
         "status": "COMPLETE" if complete else "INCOMPLETE",
