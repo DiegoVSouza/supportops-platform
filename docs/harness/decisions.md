@@ -53,3 +53,7 @@ Run on the owner's go (reply "faz oque falta tudo", recorded in the lab phase 07
 ## 2026-12-21 — Second confirmation split `p05-confirm-v2` prepared, not run
 
 After the `p05-confirm-v1` stop, phase 043 adds the content-free `client_exception` field to `stop.json` and a second fresh 32-case split (`evals/datasets/confirm-v2/`) with its own single-use campaign and authorization slot (lab phase 072). The candidate is unchanged: the five v1 `citation_contract` failures have no persisted content to diagnose, so no prompt change is justified yet. No provider call was made.
+
+## 2026-12-21 — Citation prompt tightened before `p05-confirm-v2`
+
+Owner reply "ajusta o prompt antes". Phase 044 changes one sentence of the accounted responder system prompt so it demands a supplied source id copied exactly inside square brackets (`[DOC#CHUNK]`). Motivation: 5 of 25 confirm-v1 trials failed `citation_contract`. The cause is a hypothesis, because raw provider output is not stored. Whether the change helps is PENDING until a confirm-v2 run, which needs a fresh owner go. Thresholds, gate and datasets are unchanged. Candidate fingerprint changes, so the freeze happens after the new commit.

@@ -293,5 +293,28 @@ class CliTests(unittest.TestCase):
         ex.use_campaign("p05-dev-v1")
 
 
+class CitationPromptTests(unittest.TestCase):
+    def test_system_prompt_demands_an_exact_bracketed_source_id_for_every_split(self) -> None:
+        for campaign, cases, builder in (("p05-confirm-v1", CONFIRM, built_by_ticket),
+                                         ("p05-confirm-v2", CONFIRM_V2, built_by_ticket_v2)):
+            captured: list[str] = []
+
+            class Spy(ex.OracleFixtureSession):
+                def complete(self, envelope):
+                    captured.append(envelope["payload"]["messages"][0]["content"])
+                    return super().complete(envelope)
+
+            ex.use_campaign(campaign)
+            self.addCleanup(ex.use_campaign, "p05-dev-v1")
+            with tempfile.TemporaryDirectory(prefix="p05-prompt-") as tmp:
+                session = Spy(builder())
+                ex.execute_campaign(cases=cases, session=session, out_dir=Path(tmp), usage_reader=session.usage_for,
+                                    max_trials=99, min_gap_seconds=0, sleep=lambda _s: None)
+            self.assertGreaterEqual(len(captured), 128, campaign)
+            for prompt in captured:
+                self.assertIn("copied exactly inside square brackets", prompt)
+                self.assertIn("[DOC#CHUNK]", prompt)
+
+
 if __name__ == "__main__":
     unittest.main()
