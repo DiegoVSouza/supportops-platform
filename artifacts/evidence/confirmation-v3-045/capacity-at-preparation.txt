@@ -1,0 +1,2 @@
+{"active_in_window": 100, "calls_needed": 96, "daily_limit": 100, "free_now": 0, "ready": false, "ready_at_epoch": 1797967632.1702068, "ready_at_utc": "2026-12-22T19:27:12Z", "wait_hours": 20.03}
+exit=3

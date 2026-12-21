@@ -67,3 +67,7 @@ Cause, from recorded files: the provider's free daily request limit is 100 (`req
 Probable consequence for confirm-v1, not proven because its stop cause was not recorded: its stop at case c02 after exactly 100 calls is the same checkpoint, not a model or infrastructure fault. The v1 failure counts and rates stay as reported.
 
 Whether a prompt change helps citations is still PENDING; no model output exists for the new prompt. Statuses in `feature_list.json` unchanged; portfolio stays 23 of 26.
+
+## 2026-12-21 — Confirmation v3 prepared: sessions under the daily request limit
+
+Owner chose option 1 after the confirm-v2 stop (reply "1"): run the 128 requests over two or more sessions instead of one. Phase 045 adds `p05-confirm-v3` (the unsent confirm-v2 split under a new id, because v2 is closed by its own stop), a read-only `capacity_check.py`, and resumable sessions bounded by `--max-trials` (24 trials = 96 requests per session). I did not add an in-process multi-hour wait: a killed process would leave an uncertain trial and the campaign is single use. Not authorized and not run; it needs the owner's literal go in lab phase 073. Session 1 fits from 2026-12-22T19:27:12Z according to the capacity check at preparation.

@@ -103,6 +103,15 @@ SPECS = {
         None, 128, PHASES + "072-p05-confirmation-campaign-v2/AUTHORIZATION.json", schema_refusal_graded=True,
         dataset="confirm-v2",
     ),
+    # confirm-v2 stopped before any provider call (free daily request limit of 100 against 128 needed), so its split was never
+    # sent to the provider. v3 runs that same split under a new id, in two sessions on two days: `--max-trials` bounds each session
+    # below the daily limit and the queue resumes from the completed trials.
+    "p05-confirm-v3": CampaignSpec(
+        "p05-confirm-v3", "confirmation",
+        ("retrieval_relevance-d01", "citation_correctness-d02", "unanswerable-d02", "prompt_injection-d01"),
+        None, 128, PHASES + "073-p05-confirmation-campaign-v3/AUTHORIZATION.json", schema_refusal_graded=True,
+        dataset="confirm-v2",
+    ),
 }
 ACTIVE = SPECS["p05-dev-v1"]
 CAMPAIGN = ACTIVE.id

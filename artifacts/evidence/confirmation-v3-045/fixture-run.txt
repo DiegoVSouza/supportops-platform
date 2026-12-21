@@ -1,0 +1,2 @@
+{"status": "COMPLETE", "ran": 32, "remaining": 0, "provenance": "fixture", "passed": 32, "trials": 32}
+exit=0

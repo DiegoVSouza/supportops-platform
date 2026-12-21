@@ -465,7 +465,7 @@ def main(argv: list[str] | None = None) -> int:
     command.add_argument("--stage", choices=("pilot", "development", "holdout", "confirmation"))
     command.add_argument("--resume", metavar="CAMPAIGN_ID")
     parser.add_argument("--dry-run", action="store_true")
-    parser.add_argument("--campaign", default="p05-dev-v1", help="sealed campaign id: p05-dev-v1, p05-diag-v1, p05-holdout-v1, p05-confirm-v1 or p05-confirm-v2")
+    parser.add_argument("--campaign", default="p05-dev-v1", help="sealed campaign id: p05-dev-v1, p05-diag-v1, p05-holdout-v1, p05-confirm-v1, p05-confirm-v2 or p05-confirm-v3")
     parser.add_argument("--freeze", action="store_true", help="write the manifest that binds the committed sources")
     parser.add_argument("--execute-free", action="store_true", help="live Groq trials through the root account")
     parser.add_argument("--execute-fixture", action="store_true", help="plumbing run with a no-network oracle session")

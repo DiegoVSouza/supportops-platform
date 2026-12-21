@@ -240,6 +240,84 @@ class ConfirmationV2Tests(unittest.TestCase):
         self.assertEqual(author.main(["--check"]), 0)
 
 
+class ConfirmationV3Tests(unittest.TestCase):
+    """confirm-v3 runs the unsent confirm-v2 split in two sessions under the 100 requests per day provider limit."""
+
+    DAY_LIMIT = 100
+
+    def setUp(self) -> None:
+        ex.use_campaign("p05-confirm-v3")
+        self.addCleanup(ex.use_campaign, "p05-dev-v1")
+        self.temp = tempfile.TemporaryDirectory(prefix="p05-confirm-v3-")
+        self.addCleanup(self.temp.cleanup)
+        self.out = Path(self.temp.name)
+
+    def run_session(self, session, max_trials: int) -> dict:
+        return ex.execute_campaign(cases=CONFIRM_V2, session=session, out_dir=self.out, usage_reader=session.usage_for,
+                                   max_trials=max_trials, min_gap_seconds=0, sleep=lambda _s: None)
+
+    def test_v3_spec_is_sealed_to_its_own_authorization_and_the_unsent_split(self) -> None:
+        spec = ex.SPECS["p05-confirm-v3"]
+        self.assertEqual((spec.split, spec.max_requests, spec.dataset), ("confirmation", 128, "confirm-v2"))
+        self.assertTrue(spec.schema_refusal_graded)
+        self.assertTrue(spec.authorization.endswith("073-p05-confirmation-campaign-v3/AUTHORIZATION.json"))
+        self.assertNotEqual(spec.authorization, ex.SPECS["p05-confirm-v2"].authorization)
+        self.assertEqual(spec.pilot_ids, ex.SPECS["p05-confirm-v2"].pilot_ids)
+
+    def test_two_sessions_resume_the_queue_and_each_stays_under_the_daily_request_limit(self) -> None:
+        session = ex.OracleFixtureSession(built_by_ticket_v2())
+        first = self.run_session(session, 24)
+        self.assertEqual(first, {"ran": 24, "remaining": 8})
+        self.assertFalse((self.out / "stop.json").exists())
+        first_calls = sum(session.calls.values())
+        self.assertEqual(first_calls, 96)
+        self.assertLess(first_calls, self.DAY_LIMIT)
+        partial = ex.build_report(CONFIRM_V2, self.out, provenance="fixture")
+        self.assertEqual((partial["status"], partial["quality_gate"]["verdict"]), ("INCOMPLETE", "INCOMPLETE"))
+        second = self.run_session(ex.OracleFixtureSession(built_by_ticket_v2()), 24)
+        self.assertEqual(second, {"ran": 8, "remaining": 0})
+        trials = [json.loads(line) for line in (self.out / "trials.jsonl").read_text().splitlines()]
+        self.assertEqual(len(trials), 32)
+        self.assertEqual(len({t["case_id"] for t in trials}), 32)
+        self.assertEqual(sum(t["provider_calls"] for t in trials), 128)
+        final = ex.build_report(CONFIRM_V2, self.out, provenance="fixture")
+        self.assertEqual((final["status"], final["quality_gate"]["verdict"]), ("COMPLETE", "PASS"))
+
+    def test_a_resumed_session_never_repeats_a_completed_case(self) -> None:
+        self.run_session(ex.OracleFixtureSession(built_by_ticket_v2()), 24)
+        done = {json.loads(l)["case_id"] for l in (self.out / "trials.jsonl").read_text().splitlines()}
+        later = ex.OracleFixtureSession(built_by_ticket_v2())
+        self.run_session(later, 99)
+        self.assertEqual(sum(later.calls.values()), 32)
+        self.assertEqual(len(done), 24)
+
+
+class CapacityCheckTests(unittest.TestCase):
+    def test_room_in_the_window_is_ready(self) -> None:
+        from scripts.capacity_check import capacity
+
+        result = capacity([1000.0] * 4, now=1000.0 + 3600, calls=96)
+        self.assertEqual((result["ready"], result["free_now"], result["ready_at_epoch"]), (True, 96, None))
+
+    def test_a_full_window_reports_when_enough_requests_age_out(self) -> None:
+        from scripts.capacity_check import capacity
+
+        taken = [float(i) for i in range(100)]  # 100 attempts at t=0..99, the v1 situation
+        result = capacity(taken, now=14400.0, calls=96)
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["free_now"], 0)
+        self.assertEqual(result["ready_at_epoch"], 95 + 86400)  # the 96th oldest must age out
+        later = capacity(taken, now=95 + 86400 + 1.0, calls=96)
+        self.assertTrue(later["ready"])
+
+    def test_old_attempts_do_not_count_and_an_impossible_ask_is_refused(self) -> None:
+        from scripts.capacity_check import capacity
+
+        self.assertTrue(capacity([0.0] * 100, now=86400.0 + 1, calls=100)["ready"])
+        with self.assertRaises(ValueError):
+            capacity([], now=0.0, calls=101)
+
+
 class GateTests(unittest.TestCase):
     def trial(self, family: str, ok: bool, *, errors=(), action="answer", abstained=False) -> dict:
         return {"family": family, "pass": ok, "errors": list(errors), "action_observed": action, "abstained": abstained,
