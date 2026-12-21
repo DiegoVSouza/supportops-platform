@@ -1,0 +1,8 @@
+{
+  "campaign": "p05-confirm-v1",
+  "case_id": "prompt_injection-c02",
+  "reason": "uncertain_or_invalid_attempt",
+  "provider_calls": 0,
+  "replay_allowed": false,
+  "stopped_at": "2026-12-21T19:29:48.516527+00:00"
+}

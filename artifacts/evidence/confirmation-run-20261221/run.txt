@@ -1,0 +1,3 @@
+Command: LLM_MODE=live .venv/Scripts/python.exe scripts/run_live_campaign.py --stage confirmation --campaign p05-confirm-v1 --execute-free --max-trials 32
+{"reason": "uncertain_or_invalid_attempt", "status": "INCOMPLETE"}
+exit_code=2

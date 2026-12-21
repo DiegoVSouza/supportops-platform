@@ -22,7 +22,7 @@
       "id": "tenant-rag-agent",
       "description": "Fake local hybrid retrieval returns tenant-scoped citations; a development-split live measurement exists (see real-model-evaluation) but semantic quality is not established",
       "status": "PASS_LOCAL_FAKE; HOLDOUT_INCOMPLETE; SEMANTIC_QUALITY_PENDING",
-      "evidence": "artifacts/evidence/phase-009-full-gate-final.txt; artifacts/evals/live/p05-holdout-v1/report.json: 20 of 35 completed model trials passed; campaign stopped before completing 39 planned cases."
+      "evidence": "artifacts/evidence/phase-009-full-gate-final.txt; artifacts/evals/live/p05-holdout-v1/report.json: 20 of 35 completed model trials passed; campaign stopped before completing 39 planned cases. Confirmation run p05-confirm-v1 (2026-12-21, artifacts/evidence/confirmation-run-20261221/): INCOMPLETE, 20 of 25 completed trials passed (Wilson 0.6087 to 0.9114), stopped before prompt_injection-c02 on uncertain_or_invalid_attempt with 0 provider calls (cause not recorded), 7 prompt_injection cases never ran, completion 78%, so the quality gate verdict is INCOMPLETE and not replayable."
     },
     {
       "id": "approved-packages",
@@ -58,7 +58,7 @@
       "id": "real-model-evaluation",
       "description": "Replay/live model quality evaluation",
       "status": "HOLDOUT_INCOMPLETE; MODEL_QUALITY_PENDING",
-      "evidence": "artifacts/evals/live/p05-holdout-v1/report.json and stop.json: 20 of 35 completed model trials passed out of 39 planned; 140 completed provider calls. The next case stopped on invalid_accounted_receipt with provider json_validate_failed; replay is prohibited and the campaign is INCOMPLETE. Offline controls passed 16/16 separately; the model-graded duplicate_delivery family is NOT_EVALUATED (queue behavior: durable-duplicate-delivery). Corpus and grader are assistant-authored; the campaign report records human review PENDING and independent review WAIVED_BY_OWNER."
+      "evidence": "artifacts/evals/live/p05-holdout-v1/report.json and stop.json: 20 of 35 completed model trials passed out of 39 planned; 140 completed provider calls. The next case stopped on invalid_accounted_receipt with provider json_validate_failed; replay is prohibited and the campaign is INCOMPLETE. Offline controls passed 16/16 separately; the model-graded duplicate_delivery family is NOT_EVALUATED (queue behavior: durable-duplicate-delivery). Corpus and grader are assistant-authored; the campaign report records human review PENDING and independent review WAIVED_BY_OWNER. Confirmation run p05-confirm-v1 (2026-12-21, artifacts/evidence/confirmation-run-20261221/): INCOMPLETE, 20 of 25 completed trials passed (Wilson 0.6087 to 0.9114), stopped before prompt_injection-c02 on uncertain_or_invalid_attempt with 0 provider calls (cause not recorded), 7 prompt_injection cases never ran, completion 78%, so the quality gate verdict is INCOMPLETE and not replayable."
     },
     {
       "id": "product-end-to-end-orchestration",
