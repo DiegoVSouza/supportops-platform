@@ -31,6 +31,7 @@ from .auth.rate_limit import RedisRateLimiter
 from .contracts import DEMO_TENANT, AuthorizationLeaseExpired
 from .mcp.runtime import call_tool
 from .persistence import PostgresStore
+from .rag.embeddings import configured_embedder
 from .rag.postgres import PostgresRetriever
 
 
@@ -45,7 +46,7 @@ def create_components():
     )
     return (
         store,
-        PostgresRetriever(dsn),
+        PostgresRetriever(dsn, configured_embedder()),
         queue,
         RedisRateLimiter(os.environ["P05_REDIS_URL"]),
     )

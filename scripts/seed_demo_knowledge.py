@@ -10,6 +10,7 @@ import os
 import sys
 
 from supportops_platform.contracts import DEMO_TENANT
+from supportops_platform.rag.embeddings import configured_embedder
 from supportops_platform.rag.postgres import PostgresRetriever
 from supportops_platform.rag.retrieval import KnowledgeDocument
 
@@ -30,7 +31,7 @@ def main() -> int:
     if not dsn:
         print("P05_POSTGRES_DSN is required", file=sys.stderr)
         return 2
-    retriever = PostgresRetriever(dsn)
+    retriever = PostgresRetriever(dsn, configured_embedder())
     chunks = 0
     for tenant in ("tenant-a", DEMO_TENANT):
         for doc_id, title, text in DOCS:

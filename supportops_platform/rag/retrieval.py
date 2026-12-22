@@ -73,13 +73,7 @@ class PgVectorHybridRetriever:
         fetch = getattr(self.connection, "fetch", None)
         if fetch is None:
             raise ContractError("PostgreSQL connection must provide async fetch")
-        rows = await fetch(
-            PgVectorHybridSQL.QUERY,
-            PgVectorHybridSQL.vector_literal(deterministic_fake_embedding(safe_query)),
-            safe_query,
-            tenant_id,
-            top_k,
-        )
+        rows = await self._fetch(fetch, safe_query, tenant_id, top_k)
         citations: list[Citation] = []
         for row in rows:
             if row["tenant_id"] != tenant_id:
@@ -94,6 +88,44 @@ class PgVectorHybridRetriever:
                 )
             )
         return citations
+
+    async def _fetch(self, fetch, query: str, tenant_id: str, top_k: int):
+        vector = PgVectorHybridSQL.vector_literal(deterministic_fake_embedding(query))
+        return await fetch(PgVectorHybridSQL.QUERY, vector, query, tenant_id, top_k)
+
+
+class SemanticHybridRetriever(PgVectorHybridRetriever):
+    """Fuse meaning and exact-word ranks. The tenant filter runs before either ranking."""
+
+    # Reciprocal rank fusion with the usual constant of 60: ranks combine without calibrating two score scales.
+    QUERY = """WITH meaning AS (
+  SELECT document_id, chunk_id, row_number() OVER (
+    ORDER BY semantic_embedding <=> $1::vector, document_id, chunk_id) AS position
+  FROM knowledge_chunks WHERE tenant_id = $3 AND embedding_model = $5
+  ORDER BY position LIMIT 20
+), words AS (
+  SELECT document_id, chunk_id, row_number() OVER (
+    ORDER BY ts_rank_cd(search_vector, websearch_to_tsquery('simple', $2)) DESC, document_id, chunk_id) AS position
+  FROM knowledge_chunks
+  WHERE tenant_id = $3 AND search_vector @@ websearch_to_tsquery('simple', $2)
+  ORDER BY position LIMIT 20
+)
+SELECT k.tenant_id, k.document_id, k.title, k.chunk_id, k.text,
+       coalesce(1.0 / (60 + m.position), 0) + coalesce(1.0 / (60 + w.position), 0) AS score
+FROM knowledge_chunks k
+LEFT JOIN meaning m USING (document_id, chunk_id)
+LEFT JOIN words w USING (document_id, chunk_id)
+WHERE k.tenant_id = $3 AND (m.position IS NOT NULL OR w.position IS NOT NULL)
+ORDER BY score DESC, k.document_id, k.chunk_id
+LIMIT $4"""
+
+    def __init__(self, connection: object, embedder: object):
+        super().__init__(connection)
+        self.embedder = embedder
+
+    async def _fetch(self, fetch, query: str, tenant_id: str, top_k: int):
+        vector = self.embedder.embed([query])[0]
+        return await fetch(self.QUERY, vector, query, tenant_id, top_k, self.embedder.model)
 
 
 @dataclass(frozen=True, slots=True)

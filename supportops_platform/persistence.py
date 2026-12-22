@@ -45,7 +45,8 @@ class PostgresStore:
         if not (root / "migrations").is_dir(): root = root.parent
         with self._connect_when_ready() as conn:
             conn.execute("SELECT pg_advisory_xact_lock(991005)")
-            for name in ("002_pgvector_knowledge.sql", "003_product_state.sql", "004_authorization_lease.sql"):
+            for name in ("002_pgvector_knowledge.sql", "003_product_state.sql", "004_authorization_lease.sql",
+                         "005_semantic_embedding.sql"):
                 conn.execute((root / "migrations" / name).read_text(encoding="utf-8"))
 
     def ping(self):

@@ -1,0 +1,447 @@
+{
+ "provenance": "Fictitious documents and questions written by the assistant on 2026-12-22, before any run. No customer data.",
+ "documents": [
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "prazo-reembolso-a",
+   "title": "Prazo para pedir reembolso",
+   "text": "O reembolso pode ser solicitado em até 30 dias depois da compra. O valor retorna para o mesmo meio de pagamento."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "prazo-reembolso-b",
+   "title": "Prazo para pedir reembolso",
+   "text": "O reembolso pode ser solicitado em até 14 dias depois da compra. O valor retorna para o mesmo meio de pagamento."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "cobranca-duplicada-a",
+   "title": "Cobrança duplicada",
+   "text": "Quando a mesma fatura é debitada duas vezes, o financeiro confirma o lançamento e estorna o excedente em 5 dias úteis."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "cobranca-duplicada-b",
+   "title": "Cobrança duplicada",
+   "text": "Quando a mesma fatura é debitada duas vezes, o financeiro confirma o lançamento e estorna o excedente em 10 dias úteis."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "redefinir-senha-a",
+   "title": "Redefinição de senha",
+   "text": "O link para criar uma nova senha chega por e-mail e expira em 60 minutos. Confira também a caixa de spam."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "redefinir-senha-b",
+   "title": "Redefinição de senha",
+   "text": "O link para criar uma nova senha chega por e-mail e expira em 20 minutos. Confira também a caixa de spam."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "conta-bloqueada-a",
+   "title": "Conta bloqueada",
+   "text": "Depois de 5 tentativas de login incorretas, o acesso é suspenso por segurança até o titular confirmar a identidade."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "conta-bloqueada-b",
+   "title": "Conta bloqueada",
+   "text": "Depois de 3 tentativas de login incorretas, o acesso é suspenso por segurança até o titular confirmar a identidade."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "atraso-entrega-a",
+   "title": "Atraso na entrega",
+   "text": "Se o pedido não chegar em 3 dias úteis após a data prevista, abrimos uma investigação com a transportadora."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "atraso-entrega-b",
+   "title": "Atraso na entrega",
+   "text": "Se o pedido não chegar em 7 dias úteis após a data prevista, abrimos uma investigação com a transportadora."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "produto-danificado-a",
+   "title": "Produto danificado",
+   "text": "Itens que chegam quebrados são trocados sem custo. Envie fotos em até 7 dias após o recebimento."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "produto-danificado-b",
+   "title": "Produto danificado",
+   "text": "Itens que chegam quebrados são trocados sem custo. Envie fotos em até 2 dias após o recebimento."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "cancelar-assinatura-a",
+   "title": "Cancelamento da assinatura",
+   "text": "A assinatura pode ser encerrada no painel. O acesso continua por 30 dias após o cancelamento."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "cancelar-assinatura-b",
+   "title": "Cancelamento da assinatura",
+   "text": "A assinatura pode ser encerrada no painel. O acesso continua por 7 dias após o cancelamento."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "trocar-plano-a",
+   "title": "Mudança de plano",
+   "text": "A mudança para um plano superior vale na hora. Para um plano inferior, vale no próximo ciclo de 30 dias."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "trocar-plano-b",
+   "title": "Mudança de plano",
+   "text": "A mudança para um plano superior vale na hora. Para um plano inferior, vale no próximo ciclo de 90 dias."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "nota-fiscal-a",
+   "title": "Emissão de nota fiscal",
+   "text": "A nota fiscal é emitida em até 24 horas após a confirmação do pagamento e fica disponível no painel."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "nota-fiscal-b",
+   "title": "Emissão de nota fiscal",
+   "text": "A nota fiscal é emitida em até 72 horas após a confirmação do pagamento e fica disponível no painel."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "exportar-dados-a",
+   "title": "Exportação de dados",
+   "text": "O titular pode baixar uma cópia das suas informações em Configurações. O arquivo fica disponível por 15 dias."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "exportar-dados-b",
+   "title": "Exportação de dados",
+   "text": "O titular pode baixar uma cópia das suas informações em Configurações. O arquivo fica disponível por 5 dias."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "excluir-conta-a",
+   "title": "Exclusão da conta",
+   "text": "A exclusão da conta é definitiva e concluída em 30 dias após a confirmação por e-mail."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "excluir-conta-b",
+   "title": "Exclusão da conta",
+   "text": "A exclusão da conta é definitiva e concluída em 10 dias após a confirmação por e-mail."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "autenticacao-dois-fatores-a",
+   "title": "Autenticação em dois fatores",
+   "text": "A verificação em duas etapas usa um aplicativo gerador de códigos. São entregues 10 códigos de recuperação."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "autenticacao-dois-fatores-b",
+   "title": "Autenticação em dois fatores",
+   "text": "A verificação em duas etapas usa um aplicativo gerador de códigos. São entregues 8 códigos de recuperação."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "horario-atendimento-a",
+   "title": "Horário de atendimento",
+   "text": "O atendimento humano funciona de segunda a sexta e responde em até 8 horas."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "horario-atendimento-b",
+   "title": "Horário de atendimento",
+   "text": "O atendimento humano funciona de segunda a sexta e responde em até 24 horas."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "cupom-desconto-a",
+   "title": "Cupom de desconto",
+   "text": "Cada cupom vale por 30 dias e não acumula com outras promoções."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "cupom-desconto-b",
+   "title": "Cupom de desconto",
+   "text": "Cada cupom vale por 10 dias e não acumula com outras promoções."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "alterar-endereco-a",
+   "title": "Alteração de endereço de entrega",
+   "text": "O endereço pode ser alterado até 2 horas após a compra, antes da separação do pedido."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "alterar-endereco-b",
+   "title": "Alteração de endereço de entrega",
+   "text": "O endereço pode ser alterado até 12 horas após a compra, antes da separação do pedido."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "garantia-a",
+   "title": "Garantia do produto",
+   "text": "A garantia cobre defeitos de fabricação por 12 meses e não cobre mau uso."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "garantia-b",
+   "title": "Garantia do produto",
+   "text": "A garantia cobre defeitos de fabricação por 6 meses e não cobre mau uso."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "integracao-api-a",
+   "title": "Limite de requisições da API",
+   "text": "A API aceita 100 requisições por minuto por chave. Acima disso, responde com erro 429."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "integracao-api-b",
+   "title": "Limite de requisições da API",
+   "text": "A API aceita 40 requisições por minuto por chave. Acima disso, responde com erro 429."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "usuarios-adicionais-a",
+   "title": "Usuários adicionais",
+   "text": "O administrador pode convidar até 10 pessoas para a mesma conta, cada uma com seu próprio perfil de permissão."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "usuarios-adicionais-b",
+   "title": "Usuários adicionais",
+   "text": "O administrador pode convidar até 4 pessoas para a mesma conta, cada uma com seu próprio perfil de permissão."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "pagamento-recusado-a",
+   "title": "Pagamento recusado",
+   "text": "Quando o banco recusa a transação, tentamos novamente por 3 dias antes de suspender o serviço."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "pagamento-recusado-b",
+   "title": "Pagamento recusado",
+   "text": "Quando o banco recusa a transação, tentamos novamente por 6 dias antes de suspender o serviço."
+  },
+  {
+   "tenant_id": "tenant-a",
+   "document_id": "incidente-indisponibilidade-a",
+   "title": "Indisponibilidade do serviço",
+   "text": "Durante uma interrupção, a página de status é atualizada a cada 30 minutos."
+  },
+  {
+   "tenant_id": "tenant-b",
+   "document_id": "incidente-indisponibilidade-b",
+   "title": "Indisponibilidade do serviço",
+   "text": "Durante uma interrupção, a página de status é atualizada a cada 15 minutos."
+  }
+ ],
+ "cases": [
+  {
+   "tenant_id": "tenant-a",
+   "query": "Me arrependi do que comprei, ainda consigo meu dinheiro de volta?",
+   "expected_document_id": "prazo-reembolso-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Até quando posso desistir e receber o que paguei?",
+   "expected_document_id": "prazo-reembolso-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Vocês descontaram o mesmo valor em dobro no meu cartão",
+   "expected_document_id": "cobranca-duplicada-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Apareceram dois débitos iguais no meu extrato",
+   "expected_document_id": "cobranca-duplicada-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Esqueci como entrar na minha conta",
+   "expected_document_id": "redefinir-senha-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Não lembro meu código de acesso, o que faço?",
+   "expected_document_id": "redefinir-senha-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Errei várias vezes e agora não me deixa mais entrar",
+   "expected_document_id": "conta-bloqueada-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "O sistema travou meu usuário, como libero?",
+   "expected_document_id": "conta-bloqueada-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Minha encomenda ainda não apareceu aqui em casa",
+   "expected_document_id": "atraso-entrega-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Era pra ter recebido semana passada e nada",
+   "expected_document_id": "atraso-entrega-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "A caixa veio amassada e o que tinha dentro estragou",
+   "expected_document_id": "produto-danificado-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Abri o pacote e estava tudo rachado",
+   "expected_document_id": "produto-danificado-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Não quero mais pagar todo mês, como saio do plano?",
+   "expected_document_id": "cancelar-assinatura-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Quero parar de usar o serviço de vez",
+   "expected_document_id": "cancelar-assinatura-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Preciso de mais recursos, dá pra subir de categoria?",
+   "expected_document_id": "trocar-plano-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Estou pagando por coisa demais, queria uma opção mais simples",
+   "expected_document_id": "trocar-plano-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Meu contador está pedindo o documento da compra",
+   "expected_document_id": "nota-fiscal-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Onde pego o comprovante tributário do que paguei?",
+   "expected_document_id": "nota-fiscal-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Quero uma cópia de tudo que vocês guardam sobre mim",
+   "expected_document_id": "exportar-dados-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Como levo meu histórico para outro sistema?",
+   "expected_document_id": "exportar-dados-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Quero sumir do cadastro de vocês para sempre",
+   "expected_document_id": "excluir-conta-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Apaguem tudo que existe em meu nome",
+   "expected_document_id": "excluir-conta-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Troquei de celular e não tenho mais os números que ele gerava",
+   "expected_document_id": "autenticacao-dois-fatores-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Como deixo meu login mais protegido?",
+   "expected_document_id": "autenticacao-dois-fatores-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Tem alguém para falar comigo no sábado?",
+   "expected_document_id": "horario-atendimento-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Quanto demora para uma pessoa me responder?",
+   "expected_document_id": "horario-atendimento-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "O código promocional que ganhei não funciona mais",
+   "expected_document_id": "cupom-desconto-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Posso juntar duas ofertas no mesmo pedido?",
+   "expected_document_id": "cupom-desconto-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Vou me mudar e o pacote vai para o lugar antigo",
+   "expected_document_id": "alterar-endereco-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Coloquei a rua errada na hora de fechar o carrinho",
+   "expected_document_id": "alterar-endereco-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Parou de funcionar sozinho depois de um tempo",
+   "expected_document_id": "garantia-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Vocês consertam se der problema de fábrica?",
+   "expected_document_id": "garantia-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Meu programa começou a receber recusa quando manda muita chamada",
+   "expected_document_id": "integracao-api-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Quantas consultas automáticas posso fazer sem ser barrado?",
+   "expected_document_id": "integracao-api-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Quero dar acesso para minha equipe",
+   "expected_document_id": "usuarios-adicionais-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Meu sócio também precisa entrar, com limites",
+   "expected_document_id": "usuarios-adicionais-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "Meu cartão não passou, vou perder o acesso?",
+   "expected_document_id": "pagamento-recusado-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "A compra deu erro na hora de cobrar",
+   "expected_document_id": "pagamento-recusado-b"
+  },
+  {
+   "tenant_id": "tenant-a",
+   "query": "O site está fora do ar para todo mundo?",
+   "expected_document_id": "incidente-indisponibilidade-a"
+  },
+  {
+   "tenant_id": "tenant-b",
+   "query": "Nada carrega desde cedo, vocês já sabem?",
+   "expected_document_id": "incidente-indisponibilidade-b"
+  }
+ ]
+}
