@@ -1,0 +1,1 @@
+LLM_MODE=live .venv/Scripts/python.exe scripts/run_live_campaign.py --stage confirmation --campaign p05-confirm-v3 --execute-free --max-trials 32
