@@ -3,7 +3,9 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+import types
 import unittest
+from contextlib import contextmanager
 from pathlib import Path
 from unittest.mock import patch
 
@@ -17,6 +19,20 @@ CONFIG = read_json(ROOT / "evals/live-campaign.json")
 CASES = read_cases(ROOT / CONFIG["cases_path"], read_json(ROOT / CONFIG["dataset_manifest"]))
 MODEL = [c for c in CASES if c["split"] == "development" and c["family"] in MODEL_FAMILIES]
 BUILT = {build_case(c).ticket.id: build_case(c) for c in MODEL}
+
+
+@contextmanager
+def account_module():
+    """The lab's real account guard; in a standalone clone, a stand-in with the one exception that pacing catches."""
+    harness = LAB / "scripts/harness"
+    if (harness / "live_free_account.py").is_file():
+        with patch.object(sys, "path", [str(harness), *sys.path]):
+            yield
+        return
+    stand_in = types.ModuleType("live_free_account")
+    stand_in.AccountBlocked = type("AccountBlocked", (RuntimeError,), {})
+    with patch.dict(sys.modules, {"live_free_account": stand_in}):
+        yield
 
 
 def run(out: Path, session: ex.OracleFixtureSession, max_trials: int) -> dict:
@@ -104,7 +120,7 @@ class ExecutionTests(unittest.TestCase):
         inner = RejectedSession(BUILT)
         paced = ex.PacedSession(inner)
         paced.usage_for = inner.usage_for
-        with patch.object(sys, "path", [str(LAB / "scripts/harness"), *sys.path]), self.assertRaises(ex.ExecutionBlocked):
+        with account_module(), self.assertRaises(ex.ExecutionBlocked):
             run(self.out, paced, 1)
         stop = json.loads((self.out / "stop.json").read_text())
         self.assertEqual(stop["provider_diagnostic"], {"reason": "bad_request", "http_status": 400,
@@ -145,7 +161,9 @@ class ExecutionTests(unittest.TestCase):
             ex.validate_manifest(ROOT, LAB, self.out, cases_path, CASES)
 
     def test_pacing_waits_only_for_minute_capacity_and_never_for_a_daily_limit(self) -> None:
-        sys.path.insert(0, str(LAB / "scripts/harness"))
+        guard = account_module()
+        guard.__enter__()
+        self.addCleanup(guard.__exit__, None, None, None)
         from live_free_account import AccountBlocked
 
         class Inner:
