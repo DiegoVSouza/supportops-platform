@@ -293,29 +293,40 @@ class ConfirmationV3Tests(unittest.TestCase):
 
 
 class CapacityCheckTests(unittest.TestCase):
-    def test_room_in_the_window_is_ready(self) -> None:
+    SLOTS = (0, 1, 2, 3, 4)
+
+    def test_room_on_every_key_is_ready(self) -> None:
         from scripts.capacity_check import capacity
 
-        result = capacity([1000.0] * 4, now=1000.0 + 3600, calls=96)
-        self.assertEqual((result["ready"], result["free_now"], result["ready_at_epoch"]), (True, 96, None))
+        taken = [(1000.0, 0)] * 20 + [(1000.0, 1)] * 20  # confirm-v1 shape: 20 requests per key
+        result = capacity(taken, now=1000.0 + 3600, calls=128, slots=self.SLOTS)
+        self.assertTrue(result["ready"])
+        self.assertIsNone(result["ready_at_epoch"])
+        self.assertEqual(result["keys"][0]["free_now"], 80)
 
-    def test_a_full_window_reports_when_enough_requests_age_out(self) -> None:
+    def test_the_pooled_total_no_longer_blocks_when_each_key_has_room(self) -> None:
         from scripts.capacity_check import capacity
 
-        taken = [float(i) for i in range(100)]  # 100 attempts at t=0..99, the v1 situation
-        result = capacity(taken, now=14400.0, calls=96)
+        taken = [(float(i), i % 5) for i in range(100)]  # the v1 situation: 100 requests, 20 on each key
+        self.assertTrue(capacity(taken, now=14400.0, calls=128, slots=self.SLOTS)["ready"])
+
+    def test_a_full_key_reports_when_enough_of_its_requests_age_out(self) -> None:
+        from scripts.capacity_check import capacity
+
+        taken = [(float(i), 0) for i in range(100)]  # key 0 is full
+        result = capacity(taken, now=14400.0, calls=10, slots=self.SLOTS)
         self.assertFalse(result["ready"])
-        self.assertEqual(result["free_now"], 0)
-        self.assertEqual(result["ready_at_epoch"], 95 + 86400)  # the 96th oldest must age out
-        later = capacity(taken, now=95 + 86400 + 1.0, calls=96)
-        self.assertTrue(later["ready"])
+        self.assertEqual(result["keys"][0]["free_now"], 0)
+        self.assertEqual(result["ready_at_epoch"], 1 + 86400)  # key 0 needs 2 free; its 2nd oldest request ages out at 1 + 86400
+        self.assertEqual(capacity(taken, now=86400.0 + 2, calls=10, slots=self.SLOTS)["ready"], True)
 
-    def test_old_attempts_do_not_count_and_an_impossible_ask_is_refused(self) -> None:
+    def test_attempts_without_a_slot_count_against_every_key_and_old_ones_expire(self) -> None:
         from scripts.capacity_check import capacity
 
-        self.assertTrue(capacity([0.0] * 100, now=86400.0 + 1, calls=100)["ready"])
+        self.assertFalse(capacity([(10.0, None)] * 100, now=20.0, calls=1, slots=self.SLOTS)["ready"])
+        self.assertTrue(capacity([(0.0, None)] * 100, now=86400.0 + 1, calls=5, slots=self.SLOTS)["ready"])
         with self.assertRaises(ValueError):
-            capacity([], now=0.0, calls=101)
+            capacity([], now=0.0, calls=501, slots=self.SLOTS)
 
 
 class GateTests(unittest.TestCase):

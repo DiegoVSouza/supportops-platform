@@ -1,0 +1,2 @@
+{"calls_needed": 128, "daily_limit_per_key": 100, "keys": {"0": {"active": 20, "free_now": 80, "needs": 26}, "1": {"active": 20, "free_now": 80, "needs": 26}, "2": {"active": 20, "free_now": 80, "needs": 25}, "3": {"active": 20, "free_now": 80, "needs": 25}, "4": {"active": 20, "free_now": 80, "needs": 26}}, "ready": true, "ready_at_epoch": null}
+exit=0

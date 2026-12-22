@@ -7,3 +7,6 @@ Evidence in `artifacts/evidence/confirmation-v3-045/`.
 - Root guard tests: see `root-guard.txt`.
 - Live effect of the prompt and the gate verdict: PENDING until the v3 sessions run and the owner authorizes.
 - Docker service gate not run.
+
+## Update 2026-12-22
+The guard was corrected to count free daily requests per key (lab phase 074, `14a546b`), so `capacity_check.py` now computes per key and v3 fits one session. Re-verified: `tests/test_confirmation_split.py` (four capacity tests per key), root guard and transport tests 107 passed (`root-guard-per-key.txt`), per-key quota evidence in `per-key-quota.txt`, `capacity-per-key.txt`.

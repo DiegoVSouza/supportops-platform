@@ -1,8 +1,9 @@
-"""Read-only check: can the free Groq account take N more requests inside its rolling 24-hour window?
+"""Read-only check: can the free Groq keys take N more requests inside their rolling 24-hour window?
 
-The provider's recorded free daily request limit is 100 (`request_limit` in the feedback of the confirm-v1 calls), below the
-1000 the policy file allows. A campaign that starts without room is refused by the root guard on its first call and, being
-single use, would be closed. This check makes no provider call and writes nothing; run it before every live session.
+Each key has its own free daily request quota of 100 (recorded `request_limit` and a separate `remaining_requests` counter per
+credential slot in the confirm-v1 feedback), and the root guard counts requests per key. Calls rotate over the key slots by the
+number of accounted attempts. A campaign that starts without room is refused on its first call and, being single use, would be
+closed. This check makes no provider call and writes nothing; run it before every live session.
 """
 from __future__ import annotations
 
@@ -17,27 +18,38 @@ PROVIDER_DAILY_REQUESTS = 100
 WINDOW_SECONDS = 86400
 
 
-def capacity(reserved_at: list[float], now: float, calls: int, limit: int = PROVIDER_DAILY_REQUESTS) -> dict[str, Any]:
-    """Pure arithmetic over the reservation times of every accounted attempt (all projects)."""
-    if calls < 1 or calls > limit:
+def capacity(attempts: list[tuple[float, int | None]], now: float, calls: int, slots: tuple[int, ...],
+             limit: int = PROVIDER_DAILY_REQUESTS) -> dict[str, Any]:
+    """Pure arithmetic. `attempts` are (reserved_at, slot) of every accounted attempt (all projects); a missing slot counts
+    against every key, like the guard. The next `calls` requests rotate over `slots` starting at the current attempt count."""
+    if calls < 1 or not slots:
+        raise ValueError("calls_and_slots_required")
+    need = {slot: 0 for slot in slots}
+    for index in range(calls):
+        need[slots[(len(attempts) + index) % len(slots)]] += 1
+    if max(need.values()) > limit:
         raise ValueError("calls_outside_daily_limit")
-    active = sorted(t for t in reserved_at if t >= now - WINDOW_SECONDS)
-    short = len(active) + calls - limit
-    ready = short <= 0
+    per_key: dict[int, Any] = {}
+    ready_at = 0.0
+    for slot in slots:
+        times = sorted(t for t, owner in attempts if t >= now - WINDOW_SECONDS and owner in (None, slot))
+        short = len(times) + need[slot] - limit
+        per_key[slot] = {"active": len(times), "needs": need[slot], "free_now": max(0, limit - len(times))}
+        if short > 0:
+            ready_at = max(ready_at, times[short - 1] + WINDOW_SECONDS)
     return {
-        "calls_needed": calls, "daily_limit": limit, "active_in_window": len(active),
-        "free_now": max(0, limit - len(active)), "ready": ready,
-        # The window rolls: the request that must age out is the `short`-th oldest one in the window.
-        "ready_at_epoch": None if ready else active[short - 1] + WINDOW_SECONDS,
+        "calls_needed": calls, "daily_limit_per_key": limit, "keys": per_key, "ready": ready_at == 0.0,
+        "ready_at_epoch": None if ready_at == 0.0 else ready_at,
     }
 
 
-def read_reserved_at(lab: Path) -> list[float]:
+def read_attempts(lab: Path) -> tuple[list[tuple[float, int | None]], tuple[int, ...]]:
     sys.path.insert(0, str(lab / "scripts/harness"))
-    from live_free_account import SharedAccount
+    from live_free_account import SharedAccount, numbered_key_slots
 
     policy = json.loads((lab / "shared/policies/groq-free-campaign.json").read_text(encoding="utf-8"))
-    return [row["reserved_at"] for row in SharedAccount(lab, policy)._history()]
+    rows = SharedAccount(lab, policy)._history()
+    return [(row["reserved_at"], row.get("slot")) for row in rows], tuple(slot for slot, _ in numbered_key_slots(lab))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -46,7 +58,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--lab", type=Path, default=Path(__file__).resolve().parents[3])
     args = parser.parse_args(argv)
     now = time.time()
-    result = capacity(read_reserved_at(args.lab), now, args.calls)
+    attempts, slots = read_attempts(args.lab)
+    result = capacity(attempts, now, args.calls, slots)
     if result["ready_at_epoch"] is not None:
         result["ready_at_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(result["ready_at_epoch"]))
         result["wait_hours"] = round((result["ready_at_epoch"] - now) / 3600, 2)

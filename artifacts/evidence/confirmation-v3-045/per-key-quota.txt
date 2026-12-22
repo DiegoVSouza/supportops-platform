@@ -1,0 +1,7 @@
+Recorded p05-confirm-v1 provider feedback per credential slot (read-only query of provider-usage.sqlite; no key material).
+slot 0: calls 20, first (remaining, limit) (99, 100), last (80, 100)
+slot 1: calls 20, first (remaining, limit) (99, 100), last (80, 100)
+slot 2: calls 20, first (remaining, limit) (99, 100), last (80, 100)
+slot 3: calls 20, first (remaining, limit) (99, 100), last (80, 100)
+slot 4: calls 20, first (remaining, limit) (99, 100), last (80, 100)
+Each slot's first call reports 99 of 100 remaining: five independent counters, not one shared counter.
