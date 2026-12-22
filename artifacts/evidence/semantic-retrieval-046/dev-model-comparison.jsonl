@@ -1,0 +1,3 @@
+{"model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2", "hit1": 17, "hit3": 25, "hit5": 31, "load_s": 1, "query_ms": 5}
+{"model": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2", "hit1": 21, "hit3": 34, "hit5": 37, "load_s": 129, "query_ms": 15}
+{"model": "intfloat/multilingual-e5-large", "hit1": 24, "hit3": 33, "hit5": 38, "load_s": 122, "query_ms": 79}

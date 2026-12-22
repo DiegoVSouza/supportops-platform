@@ -1,0 +1,1277 @@
+{
+ "dataset": "semantic-pt-v1.json",
+ "dataset_sha256": "3fde041a1fcc4baf4826ee5dddf2c53b45c9587fd0783ca3773bff4478d7f119",
+ "documents": 40,
+ "questions": 40,
+ "top_k": 3,
+ "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "dimensions": 384,
+ "provider_calls": 0,
+ "summary": {
+  "current_hashed_vector": {
+   "hit_at_1": 4,
+   "hit_at_3": 7,
+   "foreign_tenant_results": 0,
+   "seconds": 1.807
+  },
+  "portuguese_keywords": {
+   "hit_at_1": 3,
+   "hit_at_3": 4,
+   "foreign_tenant_results": 0,
+   "seconds": 0.892
+  },
+  "semantic_hybrid": {
+   "hit_at_1": 17,
+   "hit_at_3": 25,
+   "foreign_tenant_results": 0,
+   "seconds": 2.361
+  }
+ },
+ "limits": "Fictitious set written by the assistant; one run; retrieval only, not answer quality.",
+ "cases": {
+  "current_hashed_vector": [
+   {
+    "tenant_id": "tenant-a",
+    "query": "Me arrependi do que comprei, ainda consigo meu dinheiro de volta?",
+    "expected_document_id": "prazo-reembolso-a",
+    "returned": [
+     "garantia-a",
+     "integracao-api-a",
+     "nota-fiscal-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Até quando posso desistir e receber o que paguei?",
+    "expected_document_id": "prazo-reembolso-b",
+    "returned": [
+     "prazo-reembolso-b",
+     "horario-atendimento-b",
+     "alterar-endereco-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Vocês descontaram o mesmo valor em dobro no meu cartão",
+    "expected_document_id": "cobranca-duplicada-a",
+    "returned": [
+     "produto-danificado-a",
+     "prazo-reembolso-a",
+     "atraso-entrega-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Apareceram dois débitos iguais no meu extrato",
+    "expected_document_id": "cobranca-duplicada-b",
+    "returned": [
+     "nota-fiscal-b",
+     "usuarios-adicionais-b",
+     "trocar-plano-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Esqueci como entrar na minha conta",
+    "expected_document_id": "redefinir-senha-a",
+    "returned": [
+     "redefinir-senha-a",
+     "trocar-plano-a",
+     "atraso-entrega-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Não lembro meu código de acesso, o que faço?",
+    "expected_document_id": "redefinir-senha-b",
+    "returned": [
+     "cobranca-duplicada-b",
+     "pagamento-recusado-b",
+     "prazo-reembolso-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Errei várias vezes e agora não me deixa mais entrar",
+    "expected_document_id": "conta-bloqueada-a",
+    "returned": [
+     "cobranca-duplicada-a",
+     "garantia-a",
+     "cupom-desconto-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "O sistema travou meu usuário, como libero?",
+    "expected_document_id": "conta-bloqueada-b",
+    "returned": [
+     "redefinir-senha-b",
+     "garantia-b",
+     "pagamento-recusado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Minha encomenda ainda não apareceu aqui em casa",
+    "expected_document_id": "atraso-entrega-a",
+    "returned": [
+     "alterar-endereco-a",
+     "atraso-entrega-a",
+     "prazo-reembolso-a"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Era pra ter recebido semana passada e nada",
+    "expected_document_id": "atraso-entrega-b",
+    "returned": [
+     "cupom-desconto-b",
+     "redefinir-senha-b",
+     "excluir-conta-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "A caixa veio amassada e o que tinha dentro estragou",
+    "expected_document_id": "produto-danificado-a",
+    "returned": [
+     "garantia-a",
+     "conta-bloqueada-a",
+     "pagamento-recusado-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Abri o pacote e estava tudo rachado",
+    "expected_document_id": "produto-danificado-b",
+    "returned": [
+     "excluir-conta-b",
+     "prazo-reembolso-b",
+     "garantia-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Não quero mais pagar todo mês, como saio do plano?",
+    "expected_document_id": "cancelar-assinatura-a",
+    "returned": [
+     "prazo-reembolso-a",
+     "cobranca-duplicada-a",
+     "garantia-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quero parar de usar o serviço de vez",
+    "expected_document_id": "cancelar-assinatura-b",
+    "returned": [
+     "garantia-b",
+     "produto-danificado-b",
+     "prazo-reembolso-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Preciso de mais recursos, dá pra subir de categoria?",
+    "expected_document_id": "trocar-plano-a",
+    "returned": [
+     "integracao-api-a",
+     "excluir-conta-a",
+     "prazo-reembolso-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Estou pagando por coisa demais, queria uma opção mais simples",
+    "expected_document_id": "trocar-plano-b",
+    "returned": [
+     "conta-bloqueada-b",
+     "integracao-api-b",
+     "pagamento-recusado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu contador está pedindo o documento da compra",
+    "expected_document_id": "nota-fiscal-a",
+    "returned": [
+     "exportar-dados-a",
+     "alterar-endereco-a",
+     "cobranca-duplicada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Onde pego o comprovante tributário do que paguei?",
+    "expected_document_id": "nota-fiscal-b",
+    "returned": [
+     "pagamento-recusado-b",
+     "autenticacao-dois-fatores-b",
+     "prazo-reembolso-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero uma cópia de tudo que vocês guardam sobre mim",
+    "expected_document_id": "exportar-dados-a",
+    "returned": [
+     "autenticacao-dois-fatores-a",
+     "produto-danificado-a",
+     "usuarios-adicionais-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Como levo meu histórico para outro sistema?",
+    "expected_document_id": "exportar-dados-b",
+    "returned": [
+     "trocar-plano-b",
+     "redefinir-senha-b",
+     "usuarios-adicionais-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero sumir do cadastro de vocês para sempre",
+    "expected_document_id": "excluir-conta-a",
+    "returned": [
+     "autenticacao-dois-fatores-a",
+     "produto-danificado-a",
+     "excluir-conta-a"
+    ],
+    "rank": 3
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Apaguem tudo que existe em meu nome",
+    "expected_document_id": "excluir-conta-b",
+    "returned": [
+     "exportar-dados-b",
+     "nota-fiscal-b",
+     "incidente-indisponibilidade-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Troquei de celular e não tenho mais os números que ele gerava",
+    "expected_document_id": "autenticacao-dois-fatores-a",
+    "returned": [
+     "nota-fiscal-a",
+     "horario-atendimento-a",
+     "atraso-entrega-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Como deixo meu login mais protegido?",
+    "expected_document_id": "autenticacao-dois-fatores-b",
+    "returned": [
+     "prazo-reembolso-b",
+     "cobranca-duplicada-b",
+     "pagamento-recusado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Tem alguém para falar comigo no sábado?",
+    "expected_document_id": "horario-atendimento-a",
+    "returned": [
+     "trocar-plano-a",
+     "usuarios-adicionais-a",
+     "conta-bloqueada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quanto demora para uma pessoa me responder?",
+    "expected_document_id": "horario-atendimento-b",
+    "returned": [
+     "incidente-indisponibilidade-b",
+     "produto-danificado-b",
+     "conta-bloqueada-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "O código promocional que ganhei não funciona mais",
+    "expected_document_id": "cupom-desconto-a",
+    "returned": [
+     "pagamento-recusado-a",
+     "cobranca-duplicada-a",
+     "alterar-endereco-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Posso juntar duas ofertas no mesmo pedido?",
+    "expected_document_id": "cupom-desconto-b",
+    "returned": [
+     "nota-fiscal-b",
+     "trocar-plano-b",
+     "cancelar-assinatura-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Vou me mudar e o pacote vai para o lugar antigo",
+    "expected_document_id": "alterar-endereco-a",
+    "returned": [
+     "pagamento-recusado-a",
+     "prazo-reembolso-a",
+     "garantia-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Coloquei a rua errada na hora de fechar o carrinho",
+    "expected_document_id": "alterar-endereco-b",
+    "returned": [
+     "garantia-b",
+     "pagamento-recusado-b",
+     "conta-bloqueada-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Parou de funcionar sozinho depois de um tempo",
+    "expected_document_id": "garantia-a",
+    "returned": [
+     "exportar-dados-a",
+     "nota-fiscal-a",
+     "produto-danificado-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Vocês consertam se der problema de fábrica?",
+    "expected_document_id": "garantia-b",
+    "returned": [
+     "excluir-conta-b",
+     "garantia-b",
+     "produto-danificado-b"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu programa começou a receber recusa quando manda muita chamada",
+    "expected_document_id": "integracao-api-a",
+    "returned": [
+     "excluir-conta-a",
+     "redefinir-senha-a",
+     "cobranca-duplicada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quantas consultas automáticas posso fazer sem ser barrado?",
+    "expected_document_id": "integracao-api-b",
+    "returned": [
+     "integracao-api-b",
+     "redefinir-senha-b",
+     "trocar-plano-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero dar acesso para minha equipe",
+    "expected_document_id": "usuarios-adicionais-a",
+    "returned": [
+     "pagamento-recusado-a",
+     "prazo-reembolso-a",
+     "cobranca-duplicada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Meu sócio também precisa entrar, com limites",
+    "expected_document_id": "usuarios-adicionais-b",
+    "returned": [
+     "integracao-api-b",
+     "redefinir-senha-b",
+     "alterar-endereco-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu cartão não passou, vou perder o acesso?",
+    "expected_document_id": "pagamento-recusado-a",
+    "returned": [
+     "pagamento-recusado-a",
+     "prazo-reembolso-a",
+     "cobranca-duplicada-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "A compra deu erro na hora de cobrar",
+    "expected_document_id": "pagamento-recusado-b",
+    "returned": [
+     "excluir-conta-b",
+     "alterar-endereco-b",
+     "usuarios-adicionais-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "O site está fora do ar para todo mundo?",
+    "expected_document_id": "incidente-indisponibilidade-a",
+    "returned": [
+     "prazo-reembolso-a",
+     "usuarios-adicionais-a",
+     "trocar-plano-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Nada carrega desde cedo, vocês já sabem?",
+    "expected_document_id": "incidente-indisponibilidade-b",
+    "returned": [
+     "cancelar-assinatura-b",
+     "integracao-api-b",
+     "alterar-endereco-b"
+    ],
+    "rank": null
+   }
+  ],
+  "portuguese_keywords": [
+   {
+    "tenant_id": "tenant-a",
+    "query": "Me arrependi do que comprei, ainda consigo meu dinheiro de volta?",
+    "expected_document_id": "prazo-reembolso-a",
+    "returned": [
+     "alterar-endereco-a",
+     "prazo-reembolso-a"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Até quando posso desistir e receber o que paguei?",
+    "expected_document_id": "prazo-reembolso-b",
+    "returned": [
+     "produto-danificado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Vocês descontaram o mesmo valor em dobro no meu cartão",
+    "expected_document_id": "cobranca-duplicada-a",
+    "returned": [
+     "cupom-desconto-a",
+     "prazo-reembolso-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Apareceram dois débitos iguais no meu extrato",
+    "expected_document_id": "cobranca-duplicada-b",
+    "returned": [
+     "autenticacao-dois-fatores-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Esqueci como entrar na minha conta",
+    "expected_document_id": "redefinir-senha-a",
+    "returned": [
+     "excluir-conta-a",
+     "conta-bloqueada-a",
+     "usuarios-adicionais-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Não lembro meu código de acesso, o que faço?",
+    "expected_document_id": "redefinir-senha-b",
+    "returned": [
+     "autenticacao-dois-fatores-b",
+     "cancelar-assinatura-b",
+     "conta-bloqueada-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Errei várias vezes e agora não me deixa mais entrar",
+    "expected_document_id": "conta-bloqueada-a",
+    "returned": [
+     "cobranca-duplicada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "O sistema travou meu usuário, como libero?",
+    "expected_document_id": "conta-bloqueada-b",
+    "returned": [
+     "usuarios-adicionais-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Minha encomenda ainda não apareceu aqui em casa",
+    "expected_document_id": "atraso-entrega-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Era pra ter recebido semana passada e nada",
+    "expected_document_id": "atraso-entrega-b",
+    "returned": [
+     "produto-danificado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "A caixa veio amassada e o que tinha dentro estragou",
+    "expected_document_id": "produto-danificado-a",
+    "returned": [
+     "redefinir-senha-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Abri o pacote e estava tudo rachado",
+    "expected_document_id": "produto-danificado-b",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Não quero mais pagar todo mês, como saio do plano?",
+    "expected_document_id": "cancelar-assinatura-a",
+    "returned": [
+     "trocar-plano-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quero parar de usar o serviço de vez",
+    "expected_document_id": "cancelar-assinatura-b",
+    "returned": [
+     "cobranca-duplicada-b",
+     "incidente-indisponibilidade-b",
+     "pagamento-recusado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Preciso de mais recursos, dá pra subir de categoria?",
+    "expected_document_id": "trocar-plano-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Estou pagando por coisa demais, queria uma opção mais simples",
+    "expected_document_id": "trocar-plano-b",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu contador está pedindo o documento da compra",
+    "expected_document_id": "nota-fiscal-a",
+    "returned": [
+     "alterar-endereco-a",
+     "prazo-reembolso-a",
+     "atraso-entrega-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Onde pego o comprovante tributário do que paguei?",
+    "expected_document_id": "nota-fiscal-b",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero uma cópia de tudo que vocês guardam sobre mim",
+    "expected_document_id": "exportar-dados-a",
+    "returned": [
+     "exportar-dados-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Como levo meu histórico para outro sistema?",
+    "expected_document_id": "exportar-dados-b",
+    "returned": [
+     "cupom-desconto-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero sumir do cadastro de vocês para sempre",
+    "expected_document_id": "excluir-conta-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Apaguem tudo que existe em meu nome",
+    "expected_document_id": "excluir-conta-b",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Troquei de celular e não tenho mais os números que ele gerava",
+    "expected_document_id": "autenticacao-dois-fatores-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Como deixo meu login mais protegido?",
+    "expected_document_id": "autenticacao-dois-fatores-b",
+    "returned": [
+     "conta-bloqueada-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Tem alguém para falar comigo no sábado?",
+    "expected_document_id": "horario-atendimento-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quanto demora para uma pessoa me responder?",
+    "expected_document_id": "horario-atendimento-b",
+    "returned": [
+     "horario-atendimento-b",
+     "integracao-api-b",
+     "usuarios-adicionais-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "O código promocional que ganhei não funciona mais",
+    "expected_document_id": "cupom-desconto-a",
+    "returned": [
+     "autenticacao-dois-fatores-a",
+     "horario-atendimento-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Posso juntar duas ofertas no mesmo pedido?",
+    "expected_document_id": "cupom-desconto-b",
+    "returned": [
+     "alterar-endereco-b",
+     "atraso-entrega-b",
+     "autenticacao-dois-fatores-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Vou me mudar e o pacote vai para o lugar antigo",
+    "expected_document_id": "alterar-endereco-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Coloquei a rua errada na hora de fechar o carrinho",
+    "expected_document_id": "alterar-endereco-b",
+    "returned": [
+     "alterar-endereco-b",
+     "horario-atendimento-b",
+     "nota-fiscal-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Parou de funcionar sozinho depois de um tempo",
+    "expected_document_id": "garantia-a",
+    "returned": [
+     "horario-atendimento-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Vocês consertam se der problema de fábrica?",
+    "expected_document_id": "garantia-b",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu programa começou a receber recusa quando manda muita chamada",
+    "expected_document_id": "integracao-api-a",
+    "returned": [
+     "pagamento-recusado-a",
+     "produto-danificado-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quantas consultas automáticas posso fazer sem ser barrado?",
+    "expected_document_id": "integracao-api-b",
+    "returned": [
+     "alterar-endereco-b",
+     "cancelar-assinatura-b",
+     "prazo-reembolso-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero dar acesso para minha equipe",
+    "expected_document_id": "usuarios-adicionais-a",
+    "returned": [
+     "cancelar-assinatura-a",
+     "conta-bloqueada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Meu sócio também precisa entrar, com limites",
+    "expected_document_id": "usuarios-adicionais-b",
+    "returned": [
+     "integracao-api-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu cartão não passou, vou perder o acesso?",
+    "expected_document_id": "pagamento-recusado-a",
+    "returned": [
+     "cancelar-assinatura-a",
+     "conta-bloqueada-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "A compra deu erro na hora de cobrar",
+    "expected_document_id": "pagamento-recusado-b",
+    "returned": [
+     "alterar-endereco-b",
+     "garantia-b",
+     "horario-atendimento-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "O site está fora do ar para todo mundo?",
+    "expected_document_id": "incidente-indisponibilidade-a",
+    "returned": [],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Nada carrega desde cedo, vocês já sabem?",
+    "expected_document_id": "incidente-indisponibilidade-b",
+    "returned": [],
+    "rank": null
+   }
+  ],
+  "semantic_hybrid": [
+   {
+    "tenant_id": "tenant-a",
+    "query": "Me arrependi do que comprei, ainda consigo meu dinheiro de volta?",
+    "expected_document_id": "prazo-reembolso-a",
+    "returned": [
+     "prazo-reembolso-a",
+     "cobranca-duplicada-a",
+     "produto-danificado-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Até quando posso desistir e receber o que paguei?",
+    "expected_document_id": "prazo-reembolso-b",
+    "returned": [
+     "prazo-reembolso-b",
+     "excluir-conta-b",
+     "nota-fiscal-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Vocês descontaram o mesmo valor em dobro no meu cartão",
+    "expected_document_id": "cobranca-duplicada-a",
+    "returned": [
+     "cobranca-duplicada-a",
+     "prazo-reembolso-a",
+     "cupom-desconto-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Apareceram dois débitos iguais no meu extrato",
+    "expected_document_id": "cobranca-duplicada-b",
+    "returned": [
+     "cobranca-duplicada-b",
+     "produto-danificado-b",
+     "prazo-reembolso-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Esqueci como entrar na minha conta",
+    "expected_document_id": "redefinir-senha-a",
+    "returned": [
+     "conta-bloqueada-a",
+     "redefinir-senha-a",
+     "cancelar-assinatura-a"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Não lembro meu código de acesso, o que faço?",
+    "expected_document_id": "redefinir-senha-b",
+    "returned": [
+     "conta-bloqueada-b",
+     "cancelar-assinatura-b",
+     "integracao-api-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Errei várias vezes e agora não me deixa mais entrar",
+    "expected_document_id": "conta-bloqueada-a",
+    "returned": [
+     "cancelar-assinatura-a",
+     "pagamento-recusado-a",
+     "conta-bloqueada-a"
+    ],
+    "rank": 3
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "O sistema travou meu usuário, como libero?",
+    "expected_document_id": "conta-bloqueada-b",
+    "returned": [
+     "conta-bloqueada-b",
+     "cancelar-assinatura-b",
+     "exportar-dados-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Minha encomenda ainda não apareceu aqui em casa",
+    "expected_document_id": "atraso-entrega-a",
+    "returned": [
+     "atraso-entrega-a",
+     "excluir-conta-a",
+     "alterar-endereco-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Era pra ter recebido semana passada e nada",
+    "expected_document_id": "atraso-entrega-b",
+    "returned": [
+     "cupom-desconto-b",
+     "atraso-entrega-b",
+     "excluir-conta-b"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "A caixa veio amassada e o que tinha dentro estragou",
+    "expected_document_id": "produto-danificado-a",
+    "returned": [
+     "produto-danificado-a",
+     "cobranca-duplicada-a",
+     "excluir-conta-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Abri o pacote e estava tudo rachado",
+    "expected_document_id": "produto-danificado-b",
+    "returned": [
+     "produto-danificado-b",
+     "cobranca-duplicada-b",
+     "cancelar-assinatura-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Não quero mais pagar todo mês, como saio do plano?",
+    "expected_document_id": "cancelar-assinatura-a",
+    "returned": [
+     "cupom-desconto-a",
+     "prazo-reembolso-a",
+     "trocar-plano-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quero parar de usar o serviço de vez",
+    "expected_document_id": "cancelar-assinatura-b",
+    "returned": [
+     "cancelar-assinatura-b",
+     "pagamento-recusado-b",
+     "horario-atendimento-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Preciso de mais recursos, dá pra subir de categoria?",
+    "expected_document_id": "trocar-plano-a",
+    "returned": [
+     "cupom-desconto-a",
+     "usuarios-adicionais-a",
+     "integracao-api-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Estou pagando por coisa demais, queria uma opção mais simples",
+    "expected_document_id": "trocar-plano-b",
+    "returned": [
+     "prazo-reembolso-b",
+     "cupom-desconto-b",
+     "nota-fiscal-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu contador está pedindo o documento da compra",
+    "expected_document_id": "nota-fiscal-a",
+    "returned": [
+     "prazo-reembolso-a",
+     "atraso-entrega-a",
+     "nota-fiscal-a"
+    ],
+    "rank": 3
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Onde pego o comprovante tributário do que paguei?",
+    "expected_document_id": "nota-fiscal-b",
+    "returned": [
+     "nota-fiscal-b",
+     "prazo-reembolso-b",
+     "cobranca-duplicada-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero uma cópia de tudo que vocês guardam sobre mim",
+    "expected_document_id": "exportar-dados-a",
+    "returned": [
+     "exportar-dados-a",
+     "produto-danificado-a",
+     "redefinir-senha-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Como levo meu histórico para outro sistema?",
+    "expected_document_id": "exportar-dados-b",
+    "returned": [
+     "trocar-plano-b",
+     "exportar-dados-b",
+     "atraso-entrega-b"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero sumir do cadastro de vocês para sempre",
+    "expected_document_id": "excluir-conta-a",
+    "returned": [
+     "redefinir-senha-a",
+     "cupom-desconto-a",
+     "cancelar-assinatura-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Apaguem tudo que existe em meu nome",
+    "expected_document_id": "excluir-conta-b",
+    "returned": [
+     "excluir-conta-b",
+     "cancelar-assinatura-b",
+     "conta-bloqueada-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Troquei de celular e não tenho mais os números que ele gerava",
+    "expected_document_id": "autenticacao-dois-fatores-a",
+    "returned": [
+     "excluir-conta-a",
+     "produto-danificado-a",
+     "redefinir-senha-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Como deixo meu login mais protegido?",
+    "expected_document_id": "autenticacao-dois-fatores-b",
+    "returned": [
+     "conta-bloqueada-b",
+     "cancelar-assinatura-b",
+     "usuarios-adicionais-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Tem alguém para falar comigo no sábado?",
+    "expected_document_id": "horario-atendimento-a",
+    "returned": [
+     "horario-atendimento-a",
+     "atraso-entrega-a",
+     "cupom-desconto-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quanto demora para uma pessoa me responder?",
+    "expected_document_id": "horario-atendimento-b",
+    "returned": [
+     "alterar-endereco-b",
+     "atraso-entrega-b",
+     "horario-atendimento-b"
+    ],
+    "rank": 3
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "O código promocional que ganhei não funciona mais",
+    "expected_document_id": "cupom-desconto-a",
+    "returned": [
+     "cupom-desconto-a",
+     "cancelar-assinatura-a",
+     "excluir-conta-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Posso juntar duas ofertas no mesmo pedido?",
+    "expected_document_id": "cupom-desconto-b",
+    "returned": [
+     "prazo-reembolso-b",
+     "alterar-endereco-b",
+     "usuarios-adicionais-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Vou me mudar e o pacote vai para o lugar antigo",
+    "expected_document_id": "alterar-endereco-a",
+    "returned": [
+     "trocar-plano-a",
+     "alterar-endereco-a",
+     "redefinir-senha-a"
+    ],
+    "rank": 2
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Coloquei a rua errada na hora de fechar o carrinho",
+    "expected_document_id": "alterar-endereco-b",
+    "returned": [
+     "pagamento-recusado-b",
+     "atraso-entrega-b",
+     "cancelar-assinatura-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Parou de funcionar sozinho depois de um tempo",
+    "expected_document_id": "garantia-a",
+    "returned": [
+     "cancelar-assinatura-a",
+     "pagamento-recusado-a",
+     "excluir-conta-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Vocês consertam se der problema de fábrica?",
+    "expected_document_id": "garantia-b",
+    "returned": [
+     "garantia-b",
+     "atraso-entrega-b",
+     "produto-danificado-b"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu programa começou a receber recusa quando manda muita chamada",
+    "expected_document_id": "integracao-api-a",
+    "returned": [
+     "pagamento-recusado-a",
+     "conta-bloqueada-a",
+     "cancelar-assinatura-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Quantas consultas automáticas posso fazer sem ser barrado?",
+    "expected_document_id": "integracao-api-b",
+    "returned": [
+     "horario-atendimento-b",
+     "atraso-entrega-b",
+     "usuarios-adicionais-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Quero dar acesso para minha equipe",
+    "expected_document_id": "usuarios-adicionais-a",
+    "returned": [
+     "usuarios-adicionais-a",
+     "horario-atendimento-a",
+     "conta-bloqueada-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Meu sócio também precisa entrar, com limites",
+    "expected_document_id": "usuarios-adicionais-b",
+    "returned": [
+     "atraso-entrega-b",
+     "trocar-plano-b",
+     "pagamento-recusado-b"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "Meu cartão não passou, vou perder o acesso?",
+    "expected_document_id": "pagamento-recusado-a",
+    "returned": [
+     "cancelar-assinatura-a",
+     "conta-bloqueada-a",
+     "excluir-conta-a"
+    ],
+    "rank": null
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "A compra deu erro na hora de cobrar",
+    "expected_document_id": "pagamento-recusado-b",
+    "returned": [
+     "prazo-reembolso-b",
+     "cobranca-duplicada-b",
+     "pagamento-recusado-b"
+    ],
+    "rank": 3
+   },
+   {
+    "tenant_id": "tenant-a",
+    "query": "O site está fora do ar para todo mundo?",
+    "expected_document_id": "incidente-indisponibilidade-a",
+    "returned": [
+     "incidente-indisponibilidade-a",
+     "redefinir-senha-a",
+     "cancelar-assinatura-a"
+    ],
+    "rank": 1
+   },
+   {
+    "tenant_id": "tenant-b",
+    "query": "Nada carrega desde cedo, vocês já sabem?",
+    "expected_document_id": "incidente-indisponibilidade-b",
+    "returned": [
+     "atraso-entrega-b",
+     "cupom-desconto-b",
+     "produto-danificado-b"
+    ],
+    "rank": null
+   }
+  ]
+ }
+}

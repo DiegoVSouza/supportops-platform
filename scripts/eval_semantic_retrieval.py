@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare rankings on real PostgreSQL: the current one, Portuguese keywords and the semantic hybrid.
 
-Usage: P05_TEST_DSN=postgresql://... uv run --extra rag python scripts/eval_semantic_retrieval.py OUTPUT.json
+Usage: P05_TEST_DSN=postgresql://... uv run --extra rag python scripts/eval_semantic_retrieval.py DATASET.json OUTPUT.json
 Use a disposable database: the script replaces the knowledge documents of the set.
 """
 
@@ -20,7 +20,6 @@ from supportops_platform.rag.embeddings import DIMENSIONS, LocalEmbedder
 from supportops_platform.rag.postgres import PostgresRetriever
 from supportops_platform.rag.retrieval import KnowledgeDocument
 
-DATASET = Path(__file__).resolve().parents[1] / "evals/retrieval/semantic-pt-v1.json"
 TOP_K = 3
 # A fair keyword baseline: Portuguese stemming and stop words, any matching word counts.
 KEYWORDS = """SELECT tenant_id, document_id FROM knowledge_chunks,
@@ -29,8 +28,8 @@ WHERE tenant_id = %s AND v @@ q ORDER BY ts_rank_cd(v, q) DESC, document_id LIMI
 
 
 def main() -> int:
-    dsn, output = os.environ["P05_TEST_DSN"], Path(sys.argv[1])
-    raw = DATASET.read_bytes()
+    dsn, dataset, output = os.environ["P05_TEST_DSN"], Path(sys.argv[1]), Path(sys.argv[2])
+    raw = dataset.read_bytes()
     data = json.loads(raw)
     PostgresStore(dsn).migrate()
     embedder = LocalEmbedder()
@@ -64,7 +63,7 @@ def main() -> int:
             "cases": rows,
         }
     result = {
-        "dataset": DATASET.name, "dataset_sha256": hashlib.sha256(raw).hexdigest(),
+        "dataset": dataset.name, "dataset_sha256": hashlib.sha256(raw).hexdigest(),
         "documents": len(data["documents"]), "questions": len(data["cases"]), "top_k": TOP_K,
         "embedding_model": embedder.model, "dimensions": DIMENSIONS, "provider_calls": 0,
         "summary": {name: {key: value for key, value in entry.items() if key != "cases"} for name, entry in report.items()},

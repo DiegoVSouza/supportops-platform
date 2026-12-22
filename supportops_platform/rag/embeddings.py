@@ -6,8 +6,8 @@ import threading
 
 from supportops_platform.contracts import ContractError
 
-MODEL = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-DIMENSIONS = 384
+MODEL = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+DIMENSIONS = 768
 
 
 def vector_literal(vector) -> str:
