@@ -31,7 +31,7 @@ the native asyncpg retriever and migration were exercised against the isolated P
 `P05_EMBEDDINGS=local` switches PostgreSQL retrieval to a real multilingual model that runs in process
 ([ADR-011](decisions/ADR-011-local-semantic-embeddings.md)). On 40 fresh fictitious questions in Portuguese the expected
 document was in the top 3 for 38, against 14 for the hashed ranking and 31 for Portuguese keywords
-(`artifacts/evidence/semantic-retrieval-046/confirm-v2.json`). It is not enabled in the images or on Fly.
+(`artifacts/evidence/semantic-retrieval-046/confirm-v2.json`). The published demo uses the int8 file of that model since phase 047.
 
 MCP now has two boundaries: the offline mock with an injected principal, and a
 Streamable HTTP server factory whose principal is built only from the SDK's verified
