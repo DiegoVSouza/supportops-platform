@@ -38,9 +38,11 @@ the SDK Streamable HTTP client over ASGI transport and is not a deployed network
 
 The PostgreSQL migration is `migrations/002_pgvector_knowledge.sql`. It requires
 pgvector 0.8.7, the `vector` extension, a `vector(32)` embedding, cosine distance, HNSW,
-and full-text GIN. The 32-dimensional hashed fake embedding is test-only; replace it
-with a versioned real embedding model and evaluate against traceable data before
-claiming semantic retrieval quality. No service or live model evaluation is recorded.
+and full-text GIN. The 32-dimensional hashed fake embedding is test-only and stays the default.
+
+For real embeddings run `uv sync --extra rag`, set `P05_EMBEDDINGS=local` for every process that
+ingests or searches, and ingest the documents again. Migration 005 adds the `vector(768)` column.
+The first use downloads about 1 GB. Measure with `scripts/eval_semantic_retrieval.py`.
 
 ## Roll back a migration
 

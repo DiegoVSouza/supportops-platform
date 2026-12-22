@@ -1,0 +1,1342 @@
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml config --quiet
+Exit code: 0
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml build api
+Exit code: 0
+#1 [internal] load local bake definitions
+#1 reading from stdin 544B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 893B 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.13.12-slim
+#3 DONE 1.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 129B 0.0s done
+#4 DONE 0.0s
+
+#5 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#5 resolve docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8 0.0s done
+#5 extracting sha256:5435b2dcdf5cb7faa0d5b1d4d54be2c72a776fab9a605336f5067d6e9ecb5976
+#5 ...
+
+#6 [internal] load build context
+#6 transferring context: 1.45MB 0.2s done
+#6 DONE 0.2s
+
+#5 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#5 extracting sha256:5435b2dcdf5cb7faa0d5b1d4d54be2c72a776fab9a605336f5067d6e9ecb5976 1.0s done
+#5 DONE 1.1s
+
+#5 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#5 extracting sha256:4eeb9a554e5a8332fecfdc27e8259a77341aa64a916b698919d5fecd7c6b0072
+#5 extracting sha256:4eeb9a554e5a8332fecfdc27e8259a77341aa64a916b698919d5fecd7c6b0072 0.2s done
+#5 DONE 1.3s
+
+#5 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#5 extracting sha256:559c2b59f78df4c76947e0bc4b66b05497b4a1c8d23736b73af7d47de4fa733b
+#5 extracting sha256:559c2b59f78df4c76947e0bc4b66b05497b4a1c8d23736b73af7d47de4fa733b 0.6s done
+#5 DONE 1.9s
+
+#5 [build  1/11] FROM docker.io/library/python:3.13.12-slim@sha256:f1927c75e81efd1e091dbd64b6c0ecaa5630b38635a3d1c04034ac636e1f94c8
+#5 extracting sha256:02b5ccdcca959584f5c32da9f2ba5ee58dec84e0d560534c09fefe2c5269027e 0.0s done
+#5 DONE 1.9s
+
+#7 [build  2/11] WORKDIR /app
+#7 DONE 0.2s
+
+#8 [build  3/11] RUN pip install --no-cache-dir uv==0.12.7
+#8 ...
+
+#9 [stage-1 3/5] RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --home /app app
+#9 DONE 0.6s
+
+#8 [build  3/11] RUN pip install --no-cache-dir uv==0.12.7
+#8 2.078 Collecting uv==0.12.7
+#8 2.141   Downloading uv-0.12.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+#8 2.258 Downloading uv-0.12.7-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (20.1 MB)
+#8 4.840    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.1/20.1 MB 7.8 MB/s  0:00:02
+#8 4.863 Installing collected packages: uv
+#8 5.104 Successfully installed uv-0.12.7
+#8 5.104 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 5.202 
+#8 5.202 [notice] A new release of pip is available: 25.3 -> 26.3.1
+#8 5.202 [notice] To update, run: pip install --upgrade pip
+#8 DONE 5.4s
+
+#10 [build  4/11] COPY pyproject.toml uv.lock ./
+#10 DONE 0.1s
+
+#11 [build  5/11] COPY artifacts/packages ./artifacts/packages
+#11 DONE 0.1s
+
+#12 [build  6/11] COPY migrations ./migrations
+#12 DONE 0.1s
+
+#13 [build  7/11] COPY scripts ./scripts
+#13 DONE 0.1s
+
+#14 [build  8/11] COPY supportops_platform ./supportops_platform
+#14 DONE 0.1s
+
+#15 [build  9/11] COPY agent/prompts ./agent/prompts
+#15 DONE 0.1s
+
+#16 [build 10/11] COPY infra/logging ./logcfg
+#16 DONE 0.1s
+
+#17 [build 11/11] RUN if [ "false" = "true" ]; then uv sync --locked --no-dev --extra live; else uv sync --locked --no-dev; fi
+#17 0.355 Using CPython 3.13.12 interpreter at: /usr/local/bin/python3
+#17 0.355 Creating virtual environment at: .venv
+#17 0.403 Resolved 110 packages in 42ms
+#17 0.427    Building supportops-platform @ file:///app
+#17 0.549 Downloading zstandard (5.3MiB)
+#17 0.549 Downloading pydantic-core (2.1MiB)
+#17 0.550 Downloading cryptography (4.5MiB)
+#17 0.560 Downloading botocore (15.3MiB)
+#17 0.561 Downloading grpcio (6.8MiB)
+#17 0.563 Downloading psycopg-binary (4.2MiB)
+#17 0.568 Downloading asyncpg (3.4MiB)
+#17 1.637  Downloaded pydantic-core
+#17 2.019  Downloaded asyncpg
+#17 2.283  Downloaded cryptography
+#17 2.291  Downloaded psycopg-binary
+#17 2.406  Downloaded zstandard
+#17 2.529  Downloaded grpcio
+#17 2.759       Built supportops-platform @ file:///app
+#17 3.149  Downloaded botocore
+#17 3.150 Prepared 81 packages in 2.74s
+#17 3.647 Installed 86 packages in 497ms
+#17 3.647  + aiosqlite==0.22.1
+#17 3.647  + annotated-doc==0.0.5
+#17 3.647  + annotated-types==0.8.0
+#17 3.647  + anyio==4.15.1
+#17 3.647  + asyncpg==0.30.0
+#17 3.647  + attrs==26.1.0
+#17 3.647  + boto3==1.43.114
+#17 3.647  + botocore==1.43.114
+#17 3.647  + certifi==2026.7.22
+#17 3.647  + cffi==2.1.1
+#17 3.647  + charset-normalizer==3.5.2
+#17 3.647  + click==8.5.0
+#17 3.647  + cryptography==50.0.2
+#17 3.647  + distro==1.9.0
+#17 3.647  + fastapi==0.142.4
+#17 3.647  + googleapis-common-protos==1.75.5
+#17 3.647  + grpcio==1.84.0
+#17 3.648  + h11==0.16.0
+#17 3.648  + httpcore==1.0.9
+#17 3.648  + httpcore2==2.13.1
+#17 3.648  + httpx==0.28.1
+#17 3.648  + httpx2==2.13.1
+#17 3.648  + idna==3.20
+#17 3.648  + jmespath==1.1.0
+#17 3.648  + jsonpatch==1.36
+#17 3.648  + jsonpointer==3.4
+#17 3.648  + jsonschema==4.26.0
+#17 3.648  + jsonschema-specifications==2025.9.1
+#17 3.648  + langchain-core==1.6.13
+#17 3.648  + langchain-protocol==0.0.20
+#17 3.648  + langgraph==1.1.10
+#17 3.648  + langgraph-checkpoint==4.3.0
+#17 3.648  + langgraph-checkpoint-sqlite==3.1.2
+#17 3.648  + langgraph-prebuilt==1.0.13
+#17 3.648  + langgraph-sdk==0.3.15
+#17 3.648  + langsmith==0.14.12
+#17 3.648  + mcp==2.3.0
+#17 3.648  + mcp-types==2.3.0
+#17 3.648  + opentelemetry-api==1.45.1
+#17 3.648  + opentelemetry-exporter-otlp-common==0.66b1
+#17 3.648  + opentelemetry-exporter-otlp-proto-common==1.45.1
+#17 3.648  + opentelemetry-exporter-otlp-proto-grpc==1.45.1
+#17 3.648  + opentelemetry-proto==1.45.1
+#17 3.648  + opentelemetry-sdk==1.45.1
+#17 3.648  + opentelemetry-semantic-conventions==0.66b1
+#17 3.649  + orjson==3.13.0
+#17 3.649  + ormsgpack==1.13.0
+#17 3.649  + packaging==26.3
+#17 3.649  + prometheus-client==0.26.0
+#17 3.649  + protobuf==7.36.2
+#17 3.649  + psycopg==3.2.10
+#17 3.649  + psycopg-binary==3.2.10
+#17 3.649  + pycparser==3.11
+#17 3.649  + pydantic==2.14.1
+#17 3.649  + pydantic-core==2.50.1
+#17 3.649  + pyjwt==2.15.1
+#17 3.649  + python-dateutil==2.9.0.post0
+#17 3.649  + python-multipart==0.0.32
+#17 3.649  + pyyaml==6.0.3
+#17 3.649  + redis==6.4.0
+#17 3.649  + referencing==0.37.0
+#17 3.649  + requests==2.34.2
+#17 3.649  + requests-toolbelt==1.0.0
+#17 3.649  + rpds-py==2026.9.1
+#17 3.649  + s3transfer==0.19.2
+#17 3.649  + six==1.17.0
+#17 3.649  + sniffio==1.3.1
+#17 3.649  + sqlite-vec==0.1.9
+#17 3.649  + sse-starlette==3.5.0
+#17 3.649  + starlette==1.8.0
+#17 3.649  + supportops-agents==0.1.1 (from file:///app/artifacts/packages/supportops_agents-0.1.1-py3-none-any.whl)
+#17 3.649  + supportops-ai-toolkit==0.2.0 (from file:///app/artifacts/packages/supportops_ai_toolkit-0.2.0-py3-none-any.whl)
+#17 3.649  + supportops-async==0.1.4 (from file:///app/artifacts/packages/supportops_async-0.1.4-py3-none-any.whl)
+#17 3.649  + supportops-foundation==1.0.1 (from file:///app/artifacts/packages/supportops_foundation-1.0.1-py3-none-any.whl)
+#17 3.650  + supportops-obs==0.3.1 (from file:///app/artifacts/packages/supportops_obs-0.3.1-py3-none-any.whl)
+#17 3.650  + supportops-platform==0.4.5 (from file:///app)
+#17 3.650  + tenacity==9.2.1
+#17 3.650  + truststore==0.10.5
+#17 3.650  + typing-extensions==4.16.0
+#17 3.650  + typing-inspection==0.4.4
+#17 3.650  + urllib3==2.8.0
+#17 3.650  + uuid-utils==0.18.0
+#17 3.650  + uvicorn==0.46.0
+#17 3.650  + websockets==17.3
+#17 3.650  + xxhash==4.0.2
+#17 3.650  + zstandard==0.25.0
+#17 DONE 4.0s
+
+#18 [stage-1 4/5] COPY --from=build --chown=app:app /app /app
+#18 DONE 2.3s
+
+#19 [stage-1 5/5] RUN mkdir -p /app/artifacts && chown app:app /app/artifacts
+#19 DONE 0.4s
+
+#20 exporting to image
+#20 exporting layers
+#20 exporting layers 4.4s done
+#20 exporting manifest sha256:4a80756b1cdfb89db1ccb4ea4cb7c1a9cefd1315482f3db434b3756d22532aaa 0.0s done
+#20 exporting config sha256:8d8278ac51fcc71686684aef5a6223f6b16904805b21be8b6ece3f7d918af59c 0.0s done
+#20 exporting attestation manifest sha256:84fcce3cbdf878add06db32150ec5b2e1c5923b612eee32ea42636c1c0da71d0 0.0s done
+#20 exporting manifest list sha256:641ca425942cf1eee189efa424f7841ca9dc423187bcd6dc676dc54209aa3b0f 0.0s done
+#20 naming to docker.io/library/supportops-platform:0.4.5-local
+#20 naming to docker.io/library/supportops-platform:0.4.5-local done
+#20 unpacking to docker.io/library/supportops-platform:0.4.5-local
+#20 unpacking to docker.io/library/supportops-platform:0.4.5-local 2.6s done
+#20 DONE 7.1s
+
+#21 resolving provenance for metadata file
+#21 DONE 0.0s
+ Image supportops-platform:0.4.5-local Building 
+ Image supportops-platform:0.4.5-local Built 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml up --no-build -d --wait
+Exit code: 0
+ Image otel/opentelemetry-collector-contrib:0.161.0 Pulling 
+ Image jaegertracing/jaeger:2.18.0 Pulling 
+ Image prom/prometheus:v3.14.0 Pulling 
+ Image grafana/grafana:12.4.11 Pulling 
+ 200d6e325877 Pulling fs layer 0B
+ da388505dad8 Pulling fs layer 0B
+ 7a5b1d5c3c45 Pulling fs layer 0B
+ 0dc8fee0e5ee Pulling fs layer 0B
+ 8ee344dffb17 Pulling fs layer 0B
+ 487858d29734 Pulling fs layer 0B
+ e80cad428b4d Pulling fs layer 0B
+ eb7a272b9937 Pulling fs layer 0B
+ 49c226752edd Pulling fs layer 0B
+ da388505dad8 Download complete 0B
+ 200d6e325877 Download complete 0B
+ 55afa1ecc21d Pulling fs layer 0B
+ 71270bb686d3 Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ 8b639e1a0fe9 Pulling fs layer 0B
+ 7468faa13479 Pulling fs layer 0B
+ 987982f7f249 Pulling fs layer 0B
+ d7b44f997dad Pulling fs layer 0B
+ 3fe3e0fbc940 Pulling fs layer 0B
+ 93f97b098292 Pulling fs layer 0B
+ 369424df9fec Pulling fs layer 0B
+ 4172bc1f1ee9 Pulling fs layer 0B
+ 2ef10e560aef Pulling fs layer 0B
+ 3844bb035d07 Pulling fs layer 0B
+ 487858d29734 Downloading 800.5kB
+ 4f4fb700ef54 Already exists 0B
+ 0dc8fee0e5ee Download complete 0B
+ 8ee344dffb17 Downloading 1.049MB
+ 487858d29734 Download complete 0B
+ 487858d29734 Extracting 1B
+ 8ee344dffb17 Downloading 2.097MB
+ 487858d29734 Pull complete 0B
+ 7a5b1d5c3c45 Downloading 1.049MB
+ 8ee344dffb17 Downloading 4.194MB
+ 7a5b1d5c3c45 Downloading 2.097MB
+ 8ee344dffb17 Downloading 5.243MB
+ e80cad428b4d Download complete 0B
+ 7a5b1d5c3c45 Downloading 3.146MB
+ 8ee344dffb17 Downloading 7.34MB
+ 7a5b1d5c3c45 Downloading 3.146MB
+ 8ee344dffb17 Downloading 8.389MB
+ 7a5b1d5c3c45 Downloading 4.194MB
+ 8ee344dffb17 Downloading 9.437MB
+ 8ee344dffb17 Downloading 11.53MB
+ eb7a272b9937 Download complete 0B
+ 7a5b1d5c3c45 Downloading 5.243MB
+ 7a5b1d5c3c45 Downloading 6.291MB
+ 8ee344dffb17 Downloading 12.58MB
+ 7a5b1d5c3c45 Downloading 6.291MB
+ 8ee344dffb17 Downloading 13.63MB
+ 7a5b1d5c3c45 Downloading 7.34MB
+ 8ee344dffb17 Downloading 15.73MB
+ 7a5b1d5c3c45 Downloading 8.389MB
+ 8ee344dffb17 Downloading 16.78MB
+ 7a5b1d5c3c45 Downloading 9.437MB
+ 49c226752edd Download complete 0B
+ 8ee344dffb17 Downloading 17.83MB
+ 49c226752edd Extracting 1B
+ 8ee344dffb17 Downloading 18.87MB
+ 7a5b1d5c3c45 Downloading 9.437MB
+ 49c226752edd Pull complete 0B
+ 7a5b1d5c3c45 Downloading 10.49MB
+ 8ee344dffb17 Downloading 20.97MB
+ 7a5b1d5c3c45 Downloading 11.53MB
+ 8ee344dffb17 Downloading 22.02MB
+ ea339a46f8c1 Pulling fs layer 0B
+ 84e0d013005a Pulling fs layer 0B
+ 3c661e367453 Pulling fs layer 0B
+ 7a5b1d5c3c45 Downloading 11.53MB
+ 8ee344dffb17 Downloading 23.07MB
+ 7a5b1d5c3c45 Downloading 12.58MB
+ 8ee344dffb17 Downloading 25.17MB
+ 7a5b1d5c3c45 Downloading 13.63MB
+ 8ee344dffb17 Downloading 26.21MB
+ 7a5b1d5c3c45 Downloading 14.68MB
+ 8ee344dffb17 Downloading 27.26MB
+ 6a0ac1617861 Pulling fs layer 0B
+ b57f8187e9db Pulling fs layer 0B
+ b852903f514b Pulling fs layer 0B
+ 4eb8fbe1fcd9 Pulling fs layer 0B
+ 02d1358fecf6 Pulling fs layer 0B
+ 7a5b1d5c3c45 Downloading 14.68MB
+ 8ee344dffb17 Downloading 28.31MB
+ 6a0ac1617861 Already exists 0B
+ 8ee344dffb17 Downloading 29.36MB
+ 7a5b1d5c3c45 Downloading 15.73MB
+ 8ee344dffb17 Downloading 29.36MB
+ 7a5b1d5c3c45 Downloading 15.73MB
+ 7a5b1d5c3c45 Downloading 17.83MB
+ 8ee344dffb17 Downloading 31.46MB
+ 71270bb686d3 Download complete 0B
+ 8ee344dffb17 Downloading 33.55MB
+ 7a5b1d5c3c45 Downloading 18.87MB
+ 7a5b1d5c3c45 Downloading 18.87MB
+ 8ee344dffb17 Downloading 34.6MB
+ 8ee344dffb17 Downloading 36.7MB
+ 7a5b1d5c3c45 Downloading 19.92MB
+ 7a5b1d5c3c45 Downloading 20.97MB
+ 8ee344dffb17 Downloading 37.75MB
+ 8ee344dffb17 Downloading 38.8MB
+ 7a5b1d5c3c45 Downloading 22.02MB
+ 7a5b1d5c3c45 Downloading 22.02MB
+ 8ee344dffb17 Downloading 39.85MB
+ 7a5b1d5c3c45 Downloading 23.07MB
+ 8ee344dffb17 Downloading 40.89MB
+ 7a5b1d5c3c45 Downloading 24.12MB
+ 8ee344dffb17 Downloading 42.99MB
+ 7a5b1d5c3c45 Downloading 24.12MB
+ 8ee344dffb17 Downloading 44.04MB
+ 55afa1ecc21d Downloading 1.049MB
+ 7a5b1d5c3c45 Downloading 25.17MB
+ 8ee344dffb17 Downloading 45.09MB
+ 55afa1ecc21d Downloading 1.049MB
+ 7a5b1d5c3c45 Downloading 26.21MB
+ 8ee344dffb17 Downloading 46.14MB
+ 55afa1ecc21d Downloading 1.049MB
+ 8ee344dffb17 Downloading 47.19MB
+ 7a5b1d5c3c45 Downloading 26.21MB
+ 55afa1ecc21d Downloading 1.049MB
+ 7a5b1d5c3c45 Downloading 27.26MB
+ 8ee344dffb17 Downloading 48.23MB
+ 55afa1ecc21d Downloading 1.049MB
+ 7a5b1d5c3c45 Downloading 28.31MB
+ 8ee344dffb17 Downloading 50.33MB
+ 55afa1ecc21d Downloading 1.049MB
+ 7a5b1d5c3c45 Downloading 29.36MB
+ 8ee344dffb17 Downloading 51.38MB
+ 55afa1ecc21d Downloading 1.049MB
+ 7a5b1d5c3c45 Downloading 30.41MB
+ 8ee344dffb17 Downloading 52.43MB
+ 55afa1ecc21d Downloading 2.097MB
+ 7a5b1d5c3c45 Downloading 30.41MB
+ 8ee344dffb17 Downloading 54.53MB
+ 55afa1ecc21d Downloading 2.097MB
+ 7a5b1d5c3c45 Downloading 31.46MB
+ 8ee344dffb17 Downloading 55.57MB
+ 55afa1ecc21d Downloading 2.097MB
+ 7a5b1d5c3c45 Downloading 32.51MB
+ 8ee344dffb17 Downloading 56.62MB
+ 55afa1ecc21d Downloading 2.097MB
+ 8ee344dffb17 Downloading 57.67MB
+ 7a5b1d5c3c45 Downloading 33.55MB
+ 55afa1ecc21d Downloading 2.097MB
+ 7a5b1d5c3c45 Downloading 33.55MB
+ 8ee344dffb17 Downloading 59.4MB
+ 55afa1ecc21d Downloading 2.097MB
+ 7a5b1d5c3c45 Downloading 35.65MB
+ 55afa1ecc21d Downloading 3.146MB
+ 7a5b1d5c3c45 Downloading 35.65MB
+ 8ee344dffb17 Download complete 0B
+ 55afa1ecc21d Downloading 3.146MB
+ d7b44f997dad Download complete 0B
+ 8ee344dffb17 Extracting 1B
+ 7a5b1d5c3c45 Downloading 37.75MB
+ 55afa1ecc21d Downloading 3.146MB
+ 8ee344dffb17 Extracting 1B
+ 7a5b1d5c3c45 Downloading 38.8MB
+ 8ee344dffb17 Extracting 1B
+ 55afa1ecc21d Download complete 0B
+ 55afa1ecc21d Extracting 1B
+ 7a5b1d5c3c45 Downloading 39.85MB
+ 8b639e1a0fe9 Downloading 1.049MB
+ 8ee344dffb17 Extracting 1B
+ 55afa1ecc21d Extracting 1B
+ 7a5b1d5c3c45 Downloading 39.85MB
+ 987982f7f249 Download complete 0B
+ 8b639e1a0fe9 Downloading 2.097MB
+ 8ee344dffb17 Extracting 1B
+ 55afa1ecc21d Pull complete 0B
+ 987982f7f249 Pull complete 0B
+ 7a5b1d5c3c45 Downloading 40.89MB
+ 8ee344dffb17 Extracting 1B
+ 7a5b1d5c3c45 Downloading 42.99MB
+ 8b639e1a0fe9 Download complete 0B
+ 8b639e1a0fe9 Extracting 1B
+ 7a5b1d5c3c45 Downloading 45.09MB
+ 8ee344dffb17 Pull complete 0B
+ 3fe3e0fbc940 Download complete 0B
+ 8b639e1a0fe9 Extracting 1B
+ 7a5b1d5c3c45 Downloading 46.14MB
+ 8b639e1a0fe9 Extracting 1B
+ 7a5b1d5c3c45 Downloading 48.82MB
+ 8b639e1a0fe9 Pull complete 0B
+ 7a5b1d5c3c45 Download complete 0B
+ 7a5b1d5c3c45 Extracting 1B
+ 2ef10e560aef Download complete 0B
+ 7a5b1d5c3c45 Extracting 1B
+ 7a5b1d5c3c45 Extracting 1B
+ 369424df9fec Downloading 2.097MB
+ 7a5b1d5c3c45 Extracting 1B
+ 369424df9fec Downloading 4.194MB
+ 7a5b1d5c3c45 Extracting 1B
+ 0dc8fee0e5ee Pull complete 0B
+ e80cad428b4d Pull complete 0B
+ eb7a272b9937 Pull complete 0B
+ 369424df9fec Downloading 5.243MB
+ 7a5b1d5c3c45 Pull complete 0B
+ da388505dad8 Pull complete 0B
+ 200d6e325877 Pull complete 0B
+ Image prom/prometheus:v3.14.0 Pulled 
+ 369424df9fec Downloading 7.34MB
+ 369424df9fec Downloading 9.437MB
+ 93f97b098292 Downloading 1.049MB
+ 369424df9fec Downloading 11.53MB
+ 369424df9fec Downloading 12.58MB
+ 7468faa13479 Downloading 1.049MB
+ 93f97b098292 Downloading 1.049MB
+ 7468faa13479 Downloading 1.049MB
+ 93f97b098292 Downloading 2.097MB
+ 369424df9fec Downloading 13.63MB
+ 7468faa13479 Downloading 1.049MB
+ 93f97b098292 Downloading 2.097MB
+ 369424df9fec Downloading 15.73MB
+ 369424df9fec Downloading 16.78MB
+ 7468faa13479 Downloading 1.049MB
+ 93f97b098292 Downloading 3.146MB
+ 369424df9fec Downloading 17.83MB
+ 7468faa13479 Downloading 1.049MB
+ 93f97b098292 Downloading 3.146MB
+ 7468faa13479 Downloading 1.049MB
+ 93f97b098292 Downloading 4.194MB
+ 369424df9fec Downloading 18.87MB
+ 7468faa13479 Downloading 2.097MB
+ 93f97b098292 Downloading 5.243MB
+ 369424df9fec Downloading 19.92MB
+ 7468faa13479 Downloading 2.097MB
+ 93f97b098292 Downloading 5.243MB
+ 369424df9fec Downloading 22.02MB
+ 7468faa13479 Downloading 2.097MB
+ 93f97b098292 Downloading 6.291MB
+ 369424df9fec Downloading 23.07MB
+ 369424df9fec Downloading 24.12MB
+ 7468faa13479 Downloading 2.097MB
+ 93f97b098292 Downloading 6.291MB
+ 369424df9fec Downloading 25.17MB
+ 7468faa13479 Downloading 2.097MB
+ 93f97b098292 Downloading 7.34MB
+ 7468faa13479 Downloading 3.146MB
+ 93f97b098292 Downloading 8.389MB
+ 369424df9fec Downloading 26.21MB
+ 7468faa13479 Downloading 3.146MB
+ 93f97b098292 Downloading 8.389MB
+ 369424df9fec Downloading 28.31MB
+ 7468faa13479 Downloading 3.146MB
+ 93f97b098292 Downloading 9.437MB
+ 369424df9fec Downloading 29.36MB
+ 7468faa13479 Downloading 3.146MB
+ 93f97b098292 Downloading 10.49MB
+ 369424df9fec Downloading 30.41MB
+ 7468faa13479 Downloading 3.146MB
+ 93f97b098292 Downloading 10.49MB
+ 369424df9fec Downloading 31.46MB
+ 7468faa13479 Downloading 4.194MB
+ 93f97b098292 Downloading 11.53MB
+ 369424df9fec Downloading 32.51MB
+ 369424df9fec Downloading 33.55MB
+ 7468faa13479 Downloading 4.194MB
+ 93f97b098292 Downloading 11.53MB
+ 369424df9fec Downloading 33.55MB
+ 7468faa13479 Downloading 4.194MB
+ 93f97b098292 Downloading 12.58MB
+ 7468faa13479 Downloading 4.194MB
+ 93f97b098292 Downloading 13.63MB
+ 369424df9fec Downloading 35.65MB
+ 369424df9fec Downloading 36.7MB
+ 7468faa13479 Downloading 4.194MB
+ 93f97b098292 Downloading 13.63MB
+ 7468faa13479 Downloading 4.194MB
+ 93f97b098292 Downloading 14.68MB
+ 369424df9fec Downloading 37.75MB
+ 7468faa13479 Downloading 5.243MB
+ 93f97b098292 Downloading 14.68MB
+ 369424df9fec Downloading 38.8MB
+ 7468faa13479 Downloading 5.243MB
+ 93f97b098292 Downloading 15.73MB
+ 369424df9fec Downloading 39.85MB
+ 93f97b098292 Downloading 16.78MB
+ 369424df9fec Downloading 40.89MB
+ 7468faa13479 Downloading 5.243MB
+ 369424df9fec Downloading 41.94MB
+ 7468faa13479 Downloading 5.243MB
+ 93f97b098292 Downloading 16.78MB
+ 369424df9fec Downloading 42.99MB
+ 7468faa13479 Downloading 5.243MB
+ 93f97b098292 Downloading 17.83MB
+ 7468faa13479 Downloading 6.291MB
+ 93f97b098292 Downloading 17.83MB
+ 369424df9fec Downloading 44.04MB
+ 369424df9fec Downloading 45.09MB
+ 7468faa13479 Downloading 6.291MB
+ 93f97b098292 Downloading 18.87MB
+ 93f97b098292 Downloading 19.92MB
+ 369424df9fec Downloading 47.19MB
+ 7468faa13479 Downloading 6.291MB
+ 369424df9fec Downloading 48.23MB
+ 7468faa13479 Downloading 6.291MB
+ 93f97b098292 Downloading 20.97MB
+ 7468faa13479 Downloading 6.291MB
+ 93f97b098292 Downloading 22.02MB
+ 369424df9fec Downloading 49.28MB
+ 7468faa13479 Downloading 7.34MB
+ 93f97b098292 Downloading 22.02MB
+ 369424df9fec Downloading 50.33MB
+ 7468faa13479 Downloading 7.34MB
+ 93f97b098292 Downloading 23.07MB
+ 369424df9fec Downloading 52.43MB
+ 369424df9fec Downloading 53.48MB
+ 7468faa13479 Downloading 7.34MB
+ 93f97b098292 Downloading 24.12MB
+ 7468faa13479 Downloading 7.34MB
+ 93f97b098292 Downloading 24.12MB
+ 369424df9fec Downloading 54.53MB
+ 7468faa13479 Downloading 7.34MB
+ 93f97b098292 Downloading 25.17MB
+ 369424df9fec Downloading 55.57MB
+ 7468faa13479 Downloading 8.389MB
+ 93f97b098292 Downloading 26.21MB
+ 369424df9fec Downloading 57.67MB
+ 369424df9fec Downloading 58.72MB
+ 7468faa13479 Download complete 0B
+ 93f97b098292 Downloading 27.26MB
+ 7468faa13479 Extracting 1B
+ 93f97b098292 Downloading 27.26MB
+ 369424df9fec Downloading 59.77MB
+ 7468faa13479 Extracting 1B
+ 93f97b098292 Downloading 28.31MB
+ 369424df9fec Downloading 60.82MB
+ 71270bb686d3 Extracting 1B
+ 7468faa13479 Pull complete 0B
+ 369424df9fec Downloading 61.87MB
+ 93f97b098292 Downloading 29.36MB
+ 71270bb686d3 Pull complete 0B
+ 3fe3e0fbc940 Pull complete 0B
+ 369424df9fec Downloading 63.96MB
+ 4172bc1f1ee9 Download complete 0B
+ 93f97b098292 Downloading 30.41MB
+ 93f97b098292 Downloading 31.46MB
+ 369424df9fec Downloading 65.01MB
+ 93f97b098292 Downloading 31.46MB
+ 369424df9fec Downloading 66.06MB
+ 369424df9fec Downloading 68.16MB
+ 93f97b098292 Downloading 32.51MB
+ 93f97b098292 Downloading 33.55MB
+ 3844bb035d07 Download complete 0B
+ 369424df9fec Downloading 69.21MB
+ 369424df9fec Downloading 71.3MB
+ 93f97b098292 Downloading 34.6MB
+ 84e0d013005a Download complete 0B
+ 93f97b098292 Downloading 35.65MB
+ 369424df9fec Downloading 72.35MB
+ 93f97b098292 Downloading 35.65MB
+ 369424df9fec Downloading 73.41MB
+ 369424df9fec Downloading 75.5MB
+ 93f97b098292 Downloading 36.7MB
+ 93f97b098292 Downloading 37.75MB
+ 369424df9fec Downloading 76.55MB
+ ea339a46f8c1 Download complete 0B
+ ea339a46f8c1 Pull complete 0B
+ 93f97b098292 Downloading 38.8MB
+ 369424df9fec Downloading 78.64MB
+ 93f97b098292 Downloading 38.8MB
+ 369424df9fec Downloading 79.69MB
+ 93f97b098292 Downloading 39.85MB
+ 369424df9fec Downloading 81.79MB
+ 369424df9fec Downloading 82.84MB
+ 93f97b098292 Downloading 40.89MB
+ 369424df9fec Downloading 84.45MB
+ 93f97b098292 Downloading 41.94MB
+ 3c661e367453 Downloading 1.049MB
+ 369424df9fec Download complete 0B
+ 93f97b098292 Downloading 41.94MB
+ 3c661e367453 Downloading 2.097MB
+ 93f97b098292 Downloading 42.99MB
+ 3c661e367453 Downloading 3.146MB
+ 93f97b098292 Downloading 44.04MB
+ b852903f514b Download complete 0B
+ 3c661e367453 Downloading 5.243MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 45.09MB
+ 4eb8fbe1fcd9 Download complete 0B
+ 3c661e367453 Downloading 6.291MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 45.09MB
+ 3c661e367453 Downloading 8.389MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 46.14MB
+ b57f8187e9db Download complete 0B
+ 3c661e367453 Downloading 9.437MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 47.19MB
+ 3c661e367453 Downloading 10.49MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 48.23MB
+ 3c661e367453 Downloading 12.58MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 48.23MB
+ 3c661e367453 Downloading 13.63MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 49.28MB
+ 3c661e367453 Downloading 14.68MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 50.33MB
+ 3c661e367453 Downloading 15.73MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 50.33MB
+ 3c661e367453 Downloading 17.83MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 51.38MB
+ 02d1358fecf6 Downloading 1.049MB
+ 3c661e367453 Downloading 18.87MB
+ b852903f514b Extracting 1B
+ 93f97b098292 Downloading 51.38MB
+ 02d1358fecf6 Downloading 1.049MB
+ 3c661e367453 Downloading 19.92MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 52.43MB
+ 02d1358fecf6 Downloading 1.049MB
+ 3c661e367453 Downloading 20.97MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 52.43MB
+ 02d1358fecf6 Downloading 1.049MB
+ 3c661e367453 Downloading 23.07MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 53.48MB
+ 02d1358fecf6 Downloading 2.097MB
+ 3c661e367453 Downloading 24.12MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 53.48MB
+ 02d1358fecf6 Downloading 2.097MB
+ 3c661e367453 Downloading 25.17MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 54.53MB
+ 02d1358fecf6 Downloading 3.146MB
+ 3c661e367453 Downloading 26.21MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 55.57MB
+ 02d1358fecf6 Downloading 3.146MB
+ 3c661e367453 Downloading 28.31MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 55.57MB
+ 02d1358fecf6 Downloading 3.146MB
+ 3c661e367453 Downloading 29.36MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 55.57MB
+ 02d1358fecf6 Downloading 4.194MB
+ 3c661e367453 Downloading 30.41MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 56.62MB
+ 02d1358fecf6 Downloading 4.194MB
+ 3c661e367453 Downloading 31.65MB
+ b852903f514b Extracting 2B
+ 93f97b098292 Downloading 56.62MB
+ 02d1358fecf6 Downloading 4.194MB
+ 3c661e367453 Downloading 33.55MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 57.67MB
+ 02d1358fecf6 Downloading 5.243MB
+ 3c661e367453 Downloading 34.6MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 57.67MB
+ 02d1358fecf6 Downloading 5.243MB
+ 3c661e367453 Downloading 35.65MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 58.72MB
+ 02d1358fecf6 Downloading 6.291MB
+ 3c661e367453 Downloading 36.7MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 58.72MB
+ 02d1358fecf6 Downloading 6.291MB
+ 3c661e367453 Downloading 38.8MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 59.77MB
+ 02d1358fecf6 Downloading 7.34MB
+ 3c661e367453 Downloading 39.85MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 59.77MB
+ 02d1358fecf6 Downloading 7.34MB
+ 3c661e367453 Downloading 40.89MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 60.82MB
+ 02d1358fecf6 Downloading 7.34MB
+ 3c661e367453 Downloading 41.94MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 60.82MB
+ 02d1358fecf6 Downloading 8.389MB
+ 3c661e367453 Downloading 42.99MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 60.82MB
+ 02d1358fecf6 Downloading 9.437MB
+ 3c661e367453 Downloading 45.09MB
+ b852903f514b Extracting 3B
+ 93f97b098292 Downloading 60.82MB
+ 02d1358fecf6 Downloading 9.437MB
+ 3c661e367453 Downloading 46.14MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 60.82MB
+ 02d1358fecf6 Downloading 10.49MB
+ 3c661e367453 Downloading 48.23MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 61.87MB
+ 02d1358fecf6 Downloading 10.49MB
+ 3c661e367453 Downloading 49.28MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 61.87MB
+ 02d1358fecf6 Downloading 11.53MB
+ 3c661e367453 Downloading 50.33MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 61.87MB
+ 02d1358fecf6 Downloading 11.53MB
+ 3c661e367453 Downloading 51.38MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 61.87MB
+ 02d1358fecf6 Downloading 12.58MB
+ 3c661e367453 Downloading 53.48MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 62.91MB
+ 02d1358fecf6 Downloading 12.58MB
+ 3c661e367453 Downloading 54.53MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 62.91MB
+ 02d1358fecf6 Downloading 13.63MB
+ 3c661e367453 Downloading 55.57MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 62.91MB
+ 02d1358fecf6 Downloading 14.68MB
+ 3c661e367453 Downloading 56.62MB
+ b852903f514b Extracting 4B
+ 93f97b098292 Downloading 63.96MB
+ 02d1358fecf6 Downloading 14.68MB
+ 3c661e367453 Downloading 58.72MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 63.96MB
+ 02d1358fecf6 Downloading 15.73MB
+ 3c661e367453 Downloading 59.77MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 65.01MB
+ 02d1358fecf6 Downloading 15.73MB
+ 3c661e367453 Downloading 60.82MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 65.01MB
+ 02d1358fecf6 Downloading 16.78MB
+ 3c661e367453 Downloading 61.87MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 65.01MB
+ 02d1358fecf6 Downloading 17.83MB
+ 3c661e367453 Downloading 62.91MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 66.06MB
+ 02d1358fecf6 Downloading 17.83MB
+ 3c661e367453 Downloading 63.96MB
+ 93f97b098292 Downloading 66.06MB
+ b852903f514b Extracting 5B
+ 02d1358fecf6 Downloading 18.87MB
+ 3c661e367453 Downloading 65.01MB
+ 93f97b098292 Downloading 66.24MB
+ b852903f514b Extracting 5B
+ 02d1358fecf6 Downloading 19.92MB
+ 3c661e367453 Downloading 66.22MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 67.11MB
+ 02d1358fecf6 Downloading 19.92MB
+ 3c661e367453 Downloading 68.16MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 67.11MB
+ 02d1358fecf6 Downloading 20.97MB
+ 3c661e367453 Downloading 69.21MB
+ b852903f514b Extracting 5B
+ 93f97b098292 Downloading 68.16MB
+ 02d1358fecf6 Downloading 22.02MB
+ 3c661e367453 Downloading 70.25MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 68.16MB
+ 02d1358fecf6 Downloading 22.02MB
+ 3c661e367453 Downloading 71.3MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 69.21MB
+ 02d1358fecf6 Downloading 23.07MB
+ 3c661e367453 Downloading 72.35MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 69.21MB
+ 02d1358fecf6 Downloading 24.12MB
+ 3c661e367453 Downloading 73.4MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 69.21MB
+ 02d1358fecf6 Downloading 24.12MB
+ 3c661e367453 Downloading 75.5MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 70.25MB
+ 02d1358fecf6 Downloading 25.17MB
+ 3c661e367453 Downloading 76.55MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 70.25MB
+ 02d1358fecf6 Downloading 26.21MB
+ 3c661e367453 Downloading 77.59MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 70.25MB
+ 02d1358fecf6 Downloading 26.21MB
+ 3c661e367453 Downloading 78.64MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 71.3MB
+ 02d1358fecf6 Downloading 27.26MB
+ 3c661e367453 Downloading 79.69MB
+ 93f97b098292 Downloading 71.3MB
+ b852903f514b Extracting 6B
+ 02d1358fecf6 Downloading 28.31MB
+ 3c661e367453 Downloading 80.74MB
+ b852903f514b Extracting 6B
+ 93f97b098292 Downloading 72.35MB
+ 02d1358fecf6 Downloading 28.31MB
+ 3c661e367453 Downloading 81.79MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 72.35MB
+ 02d1358fecf6 Downloading 29.36MB
+ 3c661e367453 Downloading 82.84MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 72.35MB
+ 02d1358fecf6 Downloading 29.36MB
+ 3c661e367453 Downloading 83.89MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 73.4MB
+ 02d1358fecf6 Downloading 30.41MB
+ 3c661e367453 Downloading 85.98MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 73.4MB
+ 02d1358fecf6 Downloading 31.46MB
+ 3c661e367453 Downloading 87.03MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 73.4MB
+ 02d1358fecf6 Downloading 31.46MB
+ 3c661e367453 Downloading 88.08MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 74.45MB
+ 02d1358fecf6 Downloading 32.51MB
+ 3c661e367453 Downloading 89.13MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 74.45MB
+ 02d1358fecf6 Downloading 32.51MB
+ 3c661e367453 Downloading 90.18MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 74.45MB
+ 02d1358fecf6 Downloading 33.55MB
+ 3c661e367453 Downloading 91.23MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 75.5MB
+ 02d1358fecf6 Downloading 33.55MB
+ 3c661e367453 Downloading 92.27MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 75.5MB
+ 02d1358fecf6 Downloading 34.6MB
+ 3c661e367453 Downloading 93.32MB
+ b852903f514b Extracting 7B
+ 93f97b098292 Downloading 75.5MB
+ 02d1358fecf6 Downloading 35.65MB
+ 3c661e367453 Downloading 94.37MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 76.55MB
+ 02d1358fecf6 Downloading 35.65MB
+ 3c661e367453 Downloading 96.47MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 76.55MB
+ 02d1358fecf6 Downloading 36.7MB
+ 3c661e367453 Downloading 97.52MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 76.55MB
+ 02d1358fecf6 Downloading 37.75MB
+ 3c661e367453 Downloading 98.57MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 77.59MB
+ 02d1358fecf6 Downloading 37.75MB
+ 3c661e367453 Downloading 99.61MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 77.59MB
+ 02d1358fecf6 Downloading 38.8MB
+ 3c661e367453 Downloading 100.7MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 78.64MB
+ 02d1358fecf6 Downloading 39.85MB
+ 3c661e367453 Downloading 102.8MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 78.64MB
+ 02d1358fecf6 Downloading 39.85MB
+ 3c661e367453 Downloading 103.8MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 78.64MB
+ 02d1358fecf6 Downloading 40.89MB
+ 3c661e367453 Downloading 104.9MB
+ b852903f514b Extracting 8B
+ 93f97b098292 Downloading 79.69MB
+ 02d1358fecf6 Downloading 41.94MB
+ 3c661e367453 Downloading 105.9MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 79.69MB
+ 02d1358fecf6 Downloading 41.94MB
+ 3c661e367453 Downloading 107MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 79.69MB
+ 02d1358fecf6 Downloading 42.99MB
+ 3c661e367453 Downloading 108MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 80.74MB
+ 02d1358fecf6 Downloading 44.04MB
+ 3c661e367453 Downloading 109.1MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 80.74MB
+ 02d1358fecf6 Downloading 45.09MB
+ 3c661e367453 Downloading 110.1MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 80.74MB
+ 02d1358fecf6 Downloading 45.09MB
+ 3c661e367453 Downloading 111.1MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 81.79MB
+ 02d1358fecf6 Downloading 46.14MB
+ 3c661e367453 Downloading 112.7MB
+ 93f97b098292 Downloading 81.79MB
+ b852903f514b Extracting 9B
+ 02d1358fecf6 Downloading 47.19MB
+ 3c661e367453 Downloading 112.7MB
+ b852903f514b Extracting 9B
+ 93f97b098292 Downloading 81.79MB
+ 02d1358fecf6 Downloading 48.23MB
+ 3c661e367453 Download complete 0B
+ 93f97b098292 Downloading 82.84MB
+ b852903f514b Pull complete 0B
+ 3c661e367453 Extracting 1B
+ 4eb8fbe1fcd9 Pull complete 0B
+ 02d1358fecf6 Downloading 50.33MB
+ 93f97b098292 Downloading 83.89MB
+ 3c661e367453 Extracting 1B
+ 02d1358fecf6 Downloading 52.18MB
+ 93f97b098292 Downloading 83.89MB
+ 3c661e367453 Extracting 1B
+ 02d1358fecf6 Download complete 0B
+ 3c661e367453 Extracting 1B
+ 93f97b098292 Downloading 84.93MB
+ 02d1358fecf6 Extracting 1B
+ 3c661e367453 Extracting 1B
+ 93f97b098292 Downloading 85.98MB
+ 02d1358fecf6 Extracting 1B
+ 93f97b098292 Downloading 87.03MB
+ 3c661e367453 Extracting 1B
+ 02d1358fecf6 Extracting 1B
+ f0c7527b8d9c Download complete 0B
+ 93f97b098292 Downloading 88.08MB
+ 3c661e367453 Extracting 1B
+ 02d1358fecf6 Extracting 1B
+ 02d1358fecf6 Extracting 1B
+ 93f97b098292 Downloading 89.13MB
+ 3c661e367453 Extracting 1B
+ 3c661e367453 Extracting 1B
+ 93f97b098292 Downloading 91.23MB
+ 02d1358fecf6 Extracting 1B
+ 3c661e367453 Extracting 1B
+ 93f97b098292 Downloading 93.32MB
+ 02d1358fecf6 Extracting 1B
+ 02d1358fecf6 Extracting 1B
+ 93f97b098292 Downloading 95.42MB
+ 3c661e367453 Extracting 1B
+ 93f97b098292 Downloading 97.52MB
+ 02d1358fecf6 Pull complete 0B
+ 3c661e367453 Extracting 2B
+ b57f8187e9db Pull complete 0B
+ Image jaegertracing/jaeger:2.18.0 Pulled 
+ 93f97b098292 Downloading 99.61MB
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 101.7MB
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 103.8MB
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 104.9MB
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 107.6MB
+ 3c661e367453 Extracting 2B
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 110.1MB
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 112.7MB
+ 93f97b098292 Downloading 115MB
+ 3c661e367453 Extracting 2B
+ 93f97b098292 Downloading 117.4MB
+ 3c661e367453 Extracting 3B
+ 93f97b098292 Downloading 119.5MB
+ 3c661e367453 Extracting 3B
+ 93f97b098292 Downloading 121.6MB
+ 3c661e367453 Extracting 3B
+ 93f97b098292 Downloading 124.8MB
+ 3c661e367453 Extracting 3B
+ 93f97b098292 Downloading 126.9MB
+ 3c661e367453 Extracting 3B
+ 84e0d013005a Pull complete 0B
+ 3c661e367453 Pull complete 0B
+ Image otel/opentelemetry-collector-contrib:0.161.0 Pulled 
+ 93f97b098292 Downloading 129MB
+ 93f97b098292 Downloading 131.1MB
+ 93f97b098292 Downloading 133.2MB
+ 93f97b098292 Downloading 135.3MB
+ 93f97b098292 Downloading 137.4MB
+ 93f97b098292 Downloading 140.5MB
+ 93f97b098292 Downloading 142.6MB
+ 93f97b098292 Downloading 144.7MB
+ 93f97b098292 Downloading 146.8MB
+ 93f97b098292 Downloading 149.9MB
+ 93f97b098292 Downloading 152MB
+ 93f97b098292 Downloading 154.1MB
+ 93f97b098292 Downloading 157.3MB
+ 93f97b098292 Downloading 159.4MB
+ 93f97b098292 Downloading 161.5MB
+ 93f97b098292 Downloading 163.6MB
+ 93f97b098292 Downloading 165.7MB
+ 93f97b098292 Downloading 167.8MB
+ 93f97b098292 Downloading 169.9MB
+ 93f97b098292 Downloading 173MB
+ 93f97b098292 Downloading 175.1MB
+ 93f97b098292 Downloading 177.2MB
+ 93f97b098292 Downloading 179.3MB
+ 93f97b098292 Downloading 181.4MB
+ 93f97b098292 Downloading 183.5MB
+ 93f97b098292 Downloading 186.6MB
+ 93f97b098292 Downloading 188.7MB
+ 93f97b098292 Downloading 189.8MB
+ 93f97b098292 Downloading 193.2MB
+ 93f97b098292 Downloading 193.2MB
+ 93f97b098292 Download complete 0B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 1B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 93f97b098292 Extracting 2B
+ 369424df9fec Extracting 1B
+ 93f97b098292 Pull complete 0B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 1B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 2B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 3B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Extracting 4B
+ 369424df9fec Pull complete 0B
+ 4172bc1f1ee9 Pull complete 0B
+ 2ef10e560aef Pull complete 0B
+ 3844bb035d07 Extracting 1B
+ 4f4fb700ef54 Pull complete 0B
+ d7b44f997dad Pull complete 0B
+ 3844bb035d07 Pull complete 0B
+ Image grafana/grafana:12.4.11 Pulled 
+ Volume p05-semantic-046_graph-data Creating 
+ Network p05-semantic-046_default Creating 
+ Volume p05-semantic-046_postgres-data Creating 
+ Volume p05-semantic-046_redis-data Creating 
+ Volume p05-semantic-046_postgres-data Creating 
+ Volume p05-semantic-046_graph-data Creating 
+ Volume p05-semantic-046_redis-data Creating 
+ Network p05-semantic-046_default Creating 
+ Volume p05-semantic-046_graph-data Created 
+ Volume p05-semantic-046_graph-data Created 
+ Volume p05-semantic-046_postgres-data Created 
+ Volume p05-semantic-046_postgres-data Created 
+ Volume p05-semantic-046_redis-data Created 
+ Volume p05-semantic-046_redis-data Created 
+ Network p05-semantic-046_default Created 
+ Network p05-semantic-046_default Created 
+ Container p05-semantic-046-mcp-1 Creating 
+ Container p05-semantic-046-redis-1 Creating 
+ Container p05-semantic-046-otel-1 Creating 
+ Container p05-semantic-046-jaeger-1 Creating 
+ Container p05-semantic-046-postgres-1 Creating 
+ Container p05-semantic-046-prometheus-1 Creating 
+ Container p05-semantic-046-grafana-1 Creating 
+ Container p05-semantic-046-mcp-1 Created 
+ Container p05-semantic-046-postgres-1 Created 
+ Container p05-semantic-046-redis-1 Created 
+ Container p05-semantic-046-api-1 Creating 
+ Container p05-semantic-046-prometheus-1 Created 
+ Container p05-semantic-046-grafana-1 Created 
+ Container p05-semantic-046-otel-1 Created 
+ Container p05-semantic-046-jaeger-1 Created 
+ Container p05-semantic-046-api-1 Created 
+ Container p05-semantic-046-worker-1 Creating 
+ Container p05-semantic-046-worker-1 Created 
+ Container p05-semantic-046-redis-1 Starting 
+ Container p05-semantic-046-jaeger-1 Starting 
+ Container p05-semantic-046-prometheus-1 Starting 
+ Container p05-semantic-046-grafana-1 Starting 
+ Container p05-semantic-046-postgres-1 Starting 
+ Container p05-semantic-046-mcp-1 Starting 
+ Container p05-semantic-046-otel-1 Starting 
+ Container p05-semantic-046-redis-1 Started 
+ Container p05-semantic-046-jaeger-1 Started 
+ Container p05-semantic-046-prometheus-1 Started 
+ Container p05-semantic-046-grafana-1 Started 
+ Container p05-semantic-046-postgres-1 Started 
+ Container p05-semantic-046-redis-1 Waiting 
+ Container p05-semantic-046-postgres-1 Waiting 
+ Container p05-semantic-046-mcp-1 Started 
+ Container p05-semantic-046-otel-1 Started 
+ Container p05-semantic-046-redis-1 Healthy 
+ Container p05-semantic-046-postgres-1 Healthy 
+ Container p05-semantic-046-api-1 Starting 
+ Container p05-semantic-046-api-1 Started 
+ Container p05-semantic-046-api-1 Waiting 
+ Container p05-semantic-046-api-1 Healthy 
+ Container p05-semantic-046-worker-1 Starting 
+ Container p05-semantic-046-worker-1 Started 
+ Container p05-semantic-046-grafana-1 Waiting 
+ Container p05-semantic-046-postgres-1 Waiting 
+ Container p05-semantic-046-mcp-1 Waiting 
+ Container p05-semantic-046-otel-1 Waiting 
+ Container p05-semantic-046-worker-1 Waiting 
+ Container p05-semantic-046-prometheus-1 Waiting 
+ Container p05-semantic-046-redis-1 Waiting 
+ Container p05-semantic-046-api-1 Waiting 
+ Container p05-semantic-046-jaeger-1 Waiting 
+ Container p05-semantic-046-worker-1 Healthy 
+ Container p05-semantic-046-otel-1 Healthy 
+ Container p05-semantic-046-jaeger-1 Healthy 
+ Container p05-semantic-046-grafana-1 Healthy 
+ Container p05-semantic-046-redis-1 Healthy 
+ Container p05-semantic-046-mcp-1 Healthy 
+ Container p05-semantic-046-api-1 Healthy 
+ Container p05-semantic-046-postgres-1 Healthy 
+ Container p05-semantic-046-prometheus-1 Healthy 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml exec -T api python scripts/check_failure_privacy.py
+Exit code: 0
+failure-privacy-service: PASS persisted_code=invalid_input legacy_api_code=worker_failure trace_spans=7 trace_export_observed=true exporter_flush=true sentinel_absent=true
+
+Command: docker run --rm --entrypoint promtool -v C:\estudo\Golpe\lab\projects\p05\infra:/rules:ro prom/prometheus:v3.14.0 check rules /rules/alerts.yml
+Exit code: 0
+Checking /rules/alerts.yml
+  SUCCESS: 2 rules found
+
+
+Command: docker run --rm --entrypoint promtool -v C:\estudo\Golpe\lab\projects\p05\infra:/rules:ro prom/prometheus:v3.14.0 test rules /rules/alert-tests.yml
+Exit code: 0
+  SUCCESS
+
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml exec -T api python scripts/check_network_mcp.py
+Exit code: 0
+network_mcp_auth=PASS; unauthenticated and cross-tenant access denied
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml stop worker
+Exit code: 0
+ Container p05-semantic-046-worker-1 Stopping 
+ Container p05-semantic-046-worker-1 Stopped 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml restart api
+Exit code: 0
+ Container p05-semantic-046-api-1 Restarting 
+ Container p05-semantic-046-api-1 Started 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml start worker
+Exit code: 0
+ Container p05-semantic-046-redis-1 Waiting 
+ Container p05-semantic-046-postgres-1 Waiting 
+ Container p05-semantic-046-redis-1 Healthy 
+ Container p05-semantic-046-postgres-1 Healthy 
+ Container p05-semantic-046-api-1 Waiting 
+ Container p05-semantic-046-api-1 Healthy 
+ Container p05-semantic-046-worker-1 Starting 
+ Container p05-semantic-046-worker-1 Started 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml stop worker
+Exit code: 0
+ Container p05-semantic-046-worker-1 Stopping 
+ Container p05-semantic-046-worker-1 Stopped 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml start worker
+Exit code: 0
+ Container p05-semantic-046-redis-1 Waiting 
+ Container p05-semantic-046-postgres-1 Waiting 
+ Container p05-semantic-046-postgres-1 Healthy 
+ Container p05-semantic-046-redis-1 Healthy 
+ Container p05-semantic-046-api-1 Waiting 
+ Container p05-semantic-046-api-1 Healthy 
+ Container p05-semantic-046-worker-1 Starting 
+ Container p05-semantic-046-worker-1 Started 
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml exec -T api id -u
+Exit code: 0
+10001
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml exec -T worker id -u
+Exit code: 0
+10001
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml exec -T worker python scripts/check_worker_crash.py
+Exit code: 0
+product-worker-crash: PASS killed_after_refund_commit=true job_recovered=true effect_rows=1 backend_attempts=1
+
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml exec -T worker python scripts/check_duplicate_delivery.py
+Exit code: 0
+product-duplicate-delivery: PASS deliveries=3 status=succeeded effect_rows=1 backend_attempts=1
+
+{
+  "native_asyncpg": "PASS",
+  "redis_atomic_multi_client": "PASS",
+  "mode": "fake",
+  "semantic_quality": "PENDING",
+  "signed_tcp_mcp_negative_authorization": "PASS",
+  "durable_outbox_and_api_restart": "PASS",
+  "agent_rag_mcp": "PASS",
+  "tenant_isolation": "PASS",
+  "indirect_injection": "PASS",
+  "trace_id": "01d23e2e66be92c07f40dbc76f8e4cc8",
+  "hitl_pause_distinct_approval_resume": "PASS",
+  "durable_authorization_snapshot": "PASS",
+  "idempotency": "PASS",
+  "expired_hitl_resume_denied_without_effect": "PASS",
+  "expired_job_rejected_before_dispatch": "PASS",
+  "direct_api_adversarial_30": "PASS",
+  "correlated_service_trace": "PASS",
+  "dashboard_and_live_alert": "PASS",
+  "non_root": "PASS",
+  "kill_after_effect_recovery": "PASS",
+  "duplicate_delivery_single_effect": "PASS"
+}
+Command: docker compose -p p05-semantic-046 -f docker-compose.services.yml down --volumes --remove-orphans
+Exit code: 0
+ Container p05-semantic-046-prometheus-1 Stopping 
+ Container p05-semantic-046-worker-1 Stopping 
+ Container p05-semantic-046-jaeger-1 Stopping 
+ Container p05-semantic-046-mcp-1 Stopping 
+ Container p05-semantic-046-otel-1 Stopping 
+ Container p05-semantic-046-grafana-1 Stopping 
+ Container p05-semantic-046-jaeger-1 Stopped 
+ Container p05-semantic-046-jaeger-1 Removing 
+ Container p05-semantic-046-jaeger-1 Removed 
+ Container p05-semantic-046-prometheus-1 Stopped 
+ Container p05-semantic-046-prometheus-1 Removing 
+ Container p05-semantic-046-prometheus-1 Removed 
+ Container p05-semantic-046-otel-1 Stopped 
+ Container p05-semantic-046-otel-1 Removing 
+ Container p05-semantic-046-otel-1 Removed 
+ Container p05-semantic-046-grafana-1 Stopped 
+ Container p05-semantic-046-grafana-1 Removing 
+ Container p05-semantic-046-grafana-1 Removed 
+ Container p05-semantic-046-mcp-1 Stopped 
+ Container p05-semantic-046-mcp-1 Removing 
+ Container p05-semantic-046-mcp-1 Removed 
+ Container p05-semantic-046-worker-1 Stopped 
+ Container p05-semantic-046-worker-1 Removing 
+ Container p05-semantic-046-worker-1 Removed 
+ Container p05-semantic-046-api-1 Stopping 
+ Container p05-semantic-046-api-1 Stopped 
+ Container p05-semantic-046-api-1 Removing 
+ Container p05-semantic-046-api-1 Removed 
+ Container p05-semantic-046-postgres-1 Stopping 
+ Container p05-semantic-046-redis-1 Stopping 
+ Container p05-semantic-046-redis-1 Stopped 
+ Container p05-semantic-046-redis-1 Removing 
+ Container p05-semantic-046-redis-1 Removed 
+ Container p05-semantic-046-postgres-1 Stopped 
+ Container p05-semantic-046-postgres-1 Removing 
+ Container p05-semantic-046-postgres-1 Removed 
+ Volume p05-semantic-046_redis-data Removing 
+ Volume p05-semantic-046_graph-data Removing 
+ Network p05-semantic-046_default Removing 
+ Volume p05-semantic-046_postgres-data Removing 
+ Volume p05-semantic-046_redis-data Removed 
+ Volume p05-semantic-046_graph-data Removed 
+ Volume p05-semantic-046_postgres-data Removed 
+ Network p05-semantic-046_default Removed 
+
+exit_code=0

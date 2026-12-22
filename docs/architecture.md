@@ -26,7 +26,12 @@ The local hybrid retriever has a 100-document, 64 KB per-document, and 10-result
 limit. Deterministic hashed-token vectors exist only for control-flow tests and do
 not represent semantic embeddings. A separate asyncpg-compatible adapter and
 pgvector 0.8.7 migration define cosine/HNSW plus PostgreSQL full-text retrieval;
-the native asyncpg retriever and migration were exercised against the isolated PostgreSQL service. The hashed vectors remain deterministic fixtures; semantic retrieval quality is PENDING.
+the native asyncpg retriever and migration were exercised against the isolated PostgreSQL service. The hashed vectors remain deterministic fixtures.
+
+`P05_EMBEDDINGS=local` switches PostgreSQL retrieval to a real multilingual model that runs in process
+([ADR-011](decisions/ADR-011-local-semantic-embeddings.md)). On 40 fresh fictitious questions in Portuguese the expected
+document was in the top 3 for 38, against 14 for the hashed ranking and 31 for Portuguese keywords
+(`artifacts/evidence/semantic-retrieval-046/confirm-v2.json`). It is not enabled in the images or on Fly.
 
 MCP now has two boundaries: the offline mock with an injected principal, and a
 Streamable HTTP server factory whose principal is built only from the SDK's verified
