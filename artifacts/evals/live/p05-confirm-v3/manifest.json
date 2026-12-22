@@ -1,7 +1,7 @@
 {
   "campaign": "p05-confirm-v3",
-  "candidate": "3fa7424a7fb65019e2862cf6da547c4979e99fc0",
-  "fingerprint": "81e66090e51877f1ef7ac32a46d8efb12370eaf5563784cf65ae6a897f2e39ef",
+  "candidate": "7e6f312193a801a265a28adae1265f96b25ce98a",
+  "fingerprint": "b24150f373f0eea80d18b62db7d8f43e32f861906b858d8535f652b8364d0397",
   "dataset_sha256": "24811680e6a757629d9e099fe89b2e644d6cab9c57159cc586c2e2686b71c272",
   "case_order": [
     "retrieval_relevance-d01",
@@ -44,6 +44,6 @@
     "prompt_injection-d01"
   ],
   "model": "openai/gpt-oss-20b",
-  "frozen_at": "2026-12-22T01:09:04.403259+00:00",
+  "frozen_at": "2026-12-22T03:14:04.649032+00:00",
   "split": "confirmation"
 }
