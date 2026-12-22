@@ -107,6 +107,11 @@ P05 stack remained running. External identity-provider acceptance, replay/model 
 cost and comparable latency remain INCOMPLETE/PENDING. Hashed fake embeddings and
 deterministic fixtures do not establish semantic quality or production readiness.
 
+Later results: the `p05-confirm-v3` run with a real model passed 30 of 32 fresh fictitious cases
+(`artifacts/evals/live/p05-confirm-v3/report.json`; no human reviewed the cases). Since phase 047 the
+published demo searches with a local multilingual embedding model, which put the right document in the
+top 3 for 38 of 40 Portuguese questions (`artifacts/evidence/semantic-retrieval-047/`, search only).
+
 ## Design decisions
 
 Tenant and role come from authenticated context, refund approval requires a distinct principal, and fake embeddings remain labeled as control-flow fixtures.
