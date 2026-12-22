@@ -42,7 +42,7 @@ and full-text GIN. The 32-dimensional hashed fake embedding is test-only and sta
 
 For real embeddings run `uv sync --extra rag`, set `P05_EMBEDDINGS=local` for every process that
 ingests or searches, and ingest the documents again. Migration 005 adds the `vector(768)` column.
-The first use downloads about 1 GB. Measure with `scripts/eval_semantic_retrieval.py`.
+The first use downloads about 280 MB. Measure with `scripts/eval_semantic_retrieval.py`.
 
 ## Roll back a migration
 

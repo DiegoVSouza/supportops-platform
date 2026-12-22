@@ -1,0 +1,26 @@
+{
+ "current_hashed_vector": {
+  "hit_at_1": 8,
+  "hit_at_3": 14,
+  "foreign_tenant_results": 0,
+  "seconds": 1.841
+ },
+ "portuguese_keywords": {
+  "hit_at_1": 23,
+  "hit_at_3": 31,
+  "foreign_tenant_results": 0,
+  "seconds": 0.448
+ },
+ "semantic_hybrid": {
+  "hit_at_1": 29,
+  "hit_at_3": 38,
+  "foreign_tenant_results": 0,
+  "seconds": 2.348
+ }
+}
+peak_memory_bytes=682733568
+ingested 13 chunks, sample searches returned [3, 3], cross-tenant leaks: 0
+I did not receive the password reset email ['password-reset', 'account-access', 'data-export'] 2.69
+Fui cobrado duas vezes ['invoice-policy', 'refund-window', 'account-access'] 0.05
+Minha encomenda está atrasada ['shipping-delay', 'refund-window', 'invoice-policy'] 0.05
+exit_code=0

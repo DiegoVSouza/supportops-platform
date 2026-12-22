@@ -6,7 +6,9 @@ import threading
 
 from supportops_platform.contracts import ContractError
 
-MODEL = "sentence-transformers/paraphrase-multilingual-mpnet-base-v2"
+MODEL = "paraphrase-multilingual-mpnet-base-v2-int8"
+REPOSITORY = "Xenova/paraphrase-multilingual-mpnet-base-v2"
+MODEL_FILE = "onnx/model_quantized.onnx"
 DIMENSIONS = 768
 
 
@@ -15,6 +17,19 @@ def vector_literal(vector) -> str:
     if len(values) != DIMENSIONS or not all(math.isfinite(value) for value in values):
         raise ContractError(f"embedding must contain {DIMENSIONS} finite dimensions")
     return "[" + ",".join(f"{value:.8f}" for value in values) + "]"
+
+
+def _load(name: str):
+    """The int8 file keeps retrieval quality at about a third of the memory of the full model."""
+    from fastembed import TextEmbedding
+    from fastembed.common.model_description import ModelSource, PoolingType
+
+    if not any(item["model"] == name for item in TextEmbedding.list_supported_models()):
+        TextEmbedding.add_custom_model(
+            model=name, pooling=PoolingType.MEAN, normalization=True,
+            sources=ModelSource(hf=REPOSITORY), dim=DIMENSIONS, model_file=MODEL_FILE,
+        )
+    return TextEmbedding(name)
 
 
 class LocalEmbedder:
@@ -29,9 +44,7 @@ class LocalEmbedder:
     def embed(self, texts: list[str]) -> list[str]:
         with self._lock:
             if self._engine is None:
-                from fastembed import TextEmbedding
-
-                self._engine = TextEmbedding(self.model)
+                self._engine = _load(self.model)
             return [vector_literal(vector) for vector in self._engine.embed(texts)]
 
 
